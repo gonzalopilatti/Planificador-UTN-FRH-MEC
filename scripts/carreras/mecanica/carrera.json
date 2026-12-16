@@ -1,0 +1,16 @@
+{
+  "slug": "mecanica",
+  "nombre": "Ingeniería Mecánica",
+  "archivo": "Planificador-Mecanica-UTN-Haedo.html",
+  "normativa": "Plan 2023 (Ord. 1901/1902)",
+  "fuente": "Ordenanzas UTN 1901 y 1902 (plan 2023)",
+  "pwa": true,
+
+  "_comentario_horarios": "Cómo reconocer las comisiones de esta carrera en horarios.frh.utn.edu.ar. 'carrera' es el valor exacto de data-carrera-nombre. 'planesViejos' son los planes anteriores cuyas clases se comparten con el plan nuevo mientras termina la transición. 'regexIngles' captura los cursos de Inglés, que la web publica bajo un código propio y sin carrera.",
+  "horarios": {
+    "carrera": "Mecánica",
+    "planActual": "2023",
+    "planesViejos": ["94", "95"],
+    "regexIngles": "^(IN|I)[12]-M"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "industrial",
+  "nombre": "Ingeniería Industrial",
+  "archivo": "Planificador-Industrial-UTN-Haedo.html",
+  "normativa": "Plan 2023 (Ord. 1908/2141)",
+  "fuente": "Ordenanzas UTN 1908 y 2141 (plan 2023)",
+  "pwa": false,
+
+  "_comentario_horarios": "Cómo reconocer las comisiones de esta carrera en horarios.frh.utn.edu.ar. 'carrera' es el valor exacto de data-carrera-nombre. 'planesViejos' son los planes anteriores cuyas clases se comparten con el plan nuevo mientras termina la transición. 'regexIngles' captura los cursos de Inglés, que la web publica bajo un código propio y sin carrera.",
+  "horarios": {
+    "carrera": "Industrial",
+    "planActual": "2023",
+    "planesViejos": ["2007"],
+    "regexIngles": "^(IN|I)[12]-I"
+  }
+}

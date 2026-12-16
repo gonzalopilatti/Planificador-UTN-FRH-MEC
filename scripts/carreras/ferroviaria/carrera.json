@@ -1,0 +1,15 @@
+{
+  "slug": "ferroviaria",
+  "nombre": "Ingeniería Ferroviaria",
+  "archivo": "Planificador-Ferroviaria-UTN-Haedo.html",
+  "normativa": "Plan 2023 (Ord. 1928/1929)",
+  "fuente": "Ordenanzas UTN 1928 y 1929; resoluciones CD FRH de asignaturas electivas",
+  "pwa": false,
+  "_comentario_horarios": "La FRH mantiene durante la transición comisiones compartidas entre el Plan 2023 y el Plan 2014.",
+  "horarios": {
+    "carrera": "Ferroviaria",
+    "planActual": "2023",
+    "planesViejos": ["2014"],
+    "regexIngles": "^(IN|I)[12]-F"
+  }
+}

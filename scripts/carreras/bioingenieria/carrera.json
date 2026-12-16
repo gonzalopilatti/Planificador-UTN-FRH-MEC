@@ -1,0 +1,15 @@
+{
+  "slug": "bioingenieria",
+  "nombre": "Bioingeniería",
+  "archivo": "Planificador-Bioingenieria-UTN-Haedo.html",
+  "normativa": "Plan 2023 (Ord. 1944; correlatividades Ord. 2131/2025)",
+  "fuente": "Ordenanzas UTN 1944 y 2131",
+  "pwa": false,
+  "_comentario_horarios": "La carrera se encuentra en implementación progresiva; la oferta FRH 2026 publica comisiones hasta tercer nivel.",
+  "horarios": {
+    "carrera": "Bioingeniería",
+    "planActual": "2023",
+    "planesViejos": [],
+    "regexIngles": "^(IN|I)[12]-B"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "aeronautica",
+  "nombre": "Ingeniería Aeroespacial",
+  "archivo": "Planificador-Aeronautica-UTN-Haedo.html",
+  "normativa": "Plan 2023 (Ord. 1926/1927/2187)",
+  "fuente": "Ordenanzas UTN 1926 y 1927 (plan 2023); correlativas según Ord. 2187, vigentes desde 2026",
+  "pwa": false,
+  "_comentario_horarios": "La web publica la carrera como Aeronáutica aunque el título oficial del plan 2023 es Ingeniería Aeroespacial.",
+  "horarios": {
+    "carrera": "Aeronáutica",
+    "planActual": "2023",
+    "planesViejos": [
+      "2003"
+    ],
+    "regexIngles": "^(IN|I)[12]-A"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "electronica",
+  "nombre": "Ingeniería Electrónica",
+  "archivo": "Planificador-Electronica-UTN-Haedo.html",
+  "normativa": "Plan 2023 (Ord. 1849/1850; Res. CD FRH 324/2023)",
+  "fuente": "Ordenanzas UTN 1849 y 1850; Resolución CD FRH 324/2023",
+  "pwa": false,
+  "_comentario_horarios": "La FRH mantiene durante la transición comisiones compartidas entre el Plan 2023 y el Plan 95 A.",
+  "horarios": {
+    "carrera": "Electrónica",
+    "planActual": "2023",
+    "planesViejos": ["95", "95A"],
+    "regexIngles": "^(IN|I)[12]-E"
+  }
+}

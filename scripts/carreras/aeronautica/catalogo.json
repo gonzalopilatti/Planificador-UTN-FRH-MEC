@@ -1,0 +1,1004 @@
+{
+ "carrera": "Ingeniería Aeroespacial",
+ "_generado": "Correlativas extraidas de Correlatividades_Ord1927.pdf por extraer_correlativas.py. Revisar reporte-correlativas.txt antes de publicar. Actualizadas a mano el 23/10/2026 con la Ord. 2187 (vigente desde el ciclo 2026), que reemplaza el Anexo I de la 1927: cambian las de 3, 13, 15, 29, 39 y 40. Niveles de 3 (2), 29 (5) y 39 (4) tomados de esa tabla, no de la Ord. 1926.",
+ "integradoraFinal": 50,
+ "electivasHs": 4,
+ "_comentario_excepcionHs": "Umbral de la excepción de correlativas para cursar (Ord. 1549, punto 5.3.1, texto de la Ord. 1872): se habilita cuando lo que falta aprobar no supera la carga del último nivel. En horas cátedra semanales, en las mismas unidades que este catálogo. Carrera de cinco años y medio: se toman los tres últimos semestres. Ord. 1926: 5.º nivel 30 hs (26 + 4 de electivas, 720 h reloj) + 6.º nivel 13 hs (312 h) = 43 (1032 h reloj).",
+ "excepcionHs": 43,
+ "materias": [
+  {
+   "o": 1,
+   "nombre": "Conocimientos Aeronáuticos y Espaciales I",
+   "nivel": 1,
+   "hs": 3,
+   "alias": [
+    "Conocimientos Aeronáuticós y Espaciales I",
+    "Aeronáutica I"
+   ]
+  },
+  {
+   "o": 2,
+   "nombre": "Sistemas de Representación en Ingeniería",
+   "nivel": 1,
+   "hs": 3,
+   "alias": [
+    "Sistemas de Representación"
+   ]
+  },
+  {
+   "o": 3,
+   "nombre": "Diseño y Representación Aeroespacial",
+   "nivel": 2,
+   "hs": 2,
+   "alias": [
+    "Representación Gráfica en Aeronáutica"
+   ]
+  },
+  {
+   "o": 4,
+   "nombre": "Álgebra y Geometría Analítica",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 5,
+   "nombre": "Análisis Matemático I",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 6,
+   "nombre": "Física I",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 7,
+   "nombre": "Química General",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 8,
+   "nombre": "Ingeniería y Sociedad",
+   "nivel": 1,
+   "hs": 2
+  },
+  {
+   "o": 9,
+   "nombre": "Inglés I",
+   "nivel": 1,
+   "hs": 2
+  },
+  {
+   "o": 10,
+   "nombre": "Conocimientos Aeronáuticos y Espaciales II",
+   "nivel": 2,
+   "hs": 3,
+   "alias": [
+    "Aeronáutica II"
+   ]
+  },
+  {
+   "o": 11,
+   "nombre": "Estructuras Aeroespaciales I",
+   "nivel": 2,
+   "hs": 4,
+   "alias": [
+    "Estructuras Aeronáuticas I"
+   ]
+  },
+  {
+   "o": 12,
+   "nombre": "Materiales Metálicos",
+   "nivel": 2,
+   "hs": 3,
+   "alias": [
+    "Ciencia de los Materiales I"
+   ]
+  },
+  {
+   "o": 13,
+   "nombre": "Computación",
+   "nivel": 2,
+   "hs": 2
+  },
+  {
+   "o": 14,
+   "nombre": "Análisis Matemático II",
+   "nivel": 2,
+   "hs": 5
+  },
+  {
+   "o": 15,
+   "nombre": "Mecánica Racional",
+   "nivel": 2,
+   "hs": 3,
+   "alias": [
+    "Mecánica"
+   ]
+  },
+  {
+   "o": 16,
+   "nombre": "Física II",
+   "nivel": 2,
+   "hs": 5
+  },
+  {
+   "o": 17,
+   "nombre": "Probabilidad y Estadística",
+   "nivel": 2,
+   "hs": 3,
+   "alias": [
+    "Probabilidad y Estadísticas"
+   ]
+  },
+  {
+   "o": 18,
+   "nombre": "Economía",
+   "nivel": 2,
+   "hs": 3
+  },
+  {
+   "o": 19,
+   "nombre": "Matemáticas Avanzadas para Ingeniería",
+   "nivel": 3,
+   "hs": 3,
+   "alias": [
+    "Matemáticas Aplicadas a la Aeronáutica"
+   ]
+  },
+  {
+   "o": 20,
+   "nombre": "Programación y Análisis Numérico",
+   "nivel": 3,
+   "hs": 3
+  },
+  {
+   "o": 21,
+   "nombre": "Estructuras Aeroespaciales II",
+   "nivel": 3,
+   "hs": 4,
+   "alias": [
+    "Estructuras Aeronáuticas II"
+   ]
+  },
+  {
+   "o": 22,
+   "nombre": "Electrotecnia y Electrónica",
+   "nivel": 3,
+   "hs": 4,
+   "alias": [
+    "Electrotecnia"
+   ]
+  },
+  {
+   "o": 23,
+   "nombre": "Mecánica del Sólido",
+   "nivel": 3,
+   "hs": 3,
+   "alias": [
+    "Mecánica del Continuo"
+   ]
+  },
+  {
+   "o": 24,
+   "nombre": "Termodinámica",
+   "nivel": 3,
+   "hs": 3,
+   "alias": [
+    "Termodinámica Técnica"
+   ]
+  },
+  {
+   "o": 25,
+   "nombre": "Organización Industrial",
+   "nivel": 3,
+   "hs": 2
+  },
+  {
+   "o": 26,
+   "nombre": "Mecánica de los Fluidos",
+   "nivel": 3,
+   "hs": 5,
+   "alias": [
+    "Mecánica de los Fluídos"
+   ]
+  },
+  {
+   "o": 27,
+   "nombre": "Materiales No Metálicos",
+   "nivel": 3,
+   "hs": 3,
+   "alias": [
+    "Ciencia de los Materiales II"
+   ]
+  },
+  {
+   "o": 28,
+   "nombre": "Sistemas de Vehículos Aéreos y Espaciales",
+   "nivel": 4,
+   "hs": 2,
+   "alias": [
+    "Sistemas del Avión"
+   ]
+  },
+  {
+   "o": 29,
+   "nombre": "Motores Aeronáuticos",
+   "nivel": 5,
+   "hs": 4,
+   "alias": [
+    "Propulsión"
+   ]
+  },
+  {
+   "o": 30,
+   "nombre": "Estructuras Aeroespaciales III",
+   "nivel": 4,
+   "hs": 4,
+   "alias": [
+    "Estructuras Aeronáuticas III",
+    "Estrcuturas Aeroespaciales III"
+   ]
+  },
+  {
+   "o": 31,
+   "nombre": "Mecanismos",
+   "nivel": 4,
+   "hs": 3
+  },
+  {
+   "o": 32,
+   "nombre": "Sistemas de Control",
+   "nivel": 4,
+   "hs": 4
+  },
+  {
+   "o": 33,
+   "nombre": "Aerodinámica Teórica",
+   "nivel": 4,
+   "hs": 5
+  },
+  {
+   "o": 34,
+   "nombre": "Instrumentos y Aviónica",
+   "nivel": 4,
+   "hs": 4,
+   "alias": [
+    "Instrumentos y Mediciones"
+   ]
+  },
+  {
+   "o": 35,
+   "nombre": "Materiales Aeroespaciales",
+   "nivel": 4,
+   "hs": 2
+  },
+  {
+   "o": 36,
+   "nombre": "Mecánica Orbital",
+   "nivel": 4,
+   "hs": 2
+  },
+  {
+   "o": 37,
+   "nombre": "Inglés II",
+   "nivel": 4,
+   "hs": 2
+  },
+  {
+   "o": 38,
+   "nombre": "Procesos de Fabricación Aeroespacial",
+   "nivel": 5,
+   "hs": 2,
+   "alias": [
+    "Procesos de Fabricación de Aviones"
+   ]
+  },
+  {
+   "o": 39,
+   "nombre": "Proyecto y Diseño Aerodinámico",
+   "nivel": 4,
+   "hs": 4
+  },
+  {
+   "o": 40,
+   "nombre": "Mecánica del Vuelo",
+   "nivel": 5,
+   "hs": 4
+  },
+  {
+   "o": 41,
+   "nombre": "Proyecto y Diseño de Estructuras Aeronáuticas",
+   "nivel": 5,
+   "hs": 3
+  },
+  {
+   "o": 42,
+   "nombre": "Helicópteros",
+   "nivel": 5,
+   "hs": 3
+  },
+  {
+   "o": 43,
+   "nombre": "Análisis y Diseño de Misiles y Lanzadores",
+   "nivel": 5,
+   "hs": 3,
+   "alias": [
+    "Análisis y Diseños de Misiles y Lanzadores"
+   ]
+  },
+  {
+   "o": 44,
+   "nombre": "Ingeniería de Sistemas Espaciales",
+   "nivel": 5,
+   "hs": 3
+  },
+  {
+   "o": 45,
+   "nombre": "Legislación y Ejercicio Profesional",
+   "nivel": 5,
+   "hs": 2,
+   "alias": [
+    "Legislación"
+   ]
+  },
+  {
+   "o": 46,
+   "nombre": "Normativa Aeronáutica",
+   "nivel": 5,
+   "hs": 2
+  },
+  {
+   "o": 47,
+   "nombre": "Proyecto y Diseño de Estructuras Espaciales",
+   "nivel": 6,
+   "hs": 3
+  },
+  {
+   "o": 48,
+   "nombre": "Mantenimiento General de Aeronaves",
+   "nivel": 6,
+   "hs": 4,
+   "alias": [
+    "Mantenimiento General de la Aeronave"
+   ]
+  },
+  {
+   "o": 49,
+   "nombre": "Aeropuertos, Aeronavegación e Impacto Ambiental",
+   "nivel": 6,
+   "hs": 3,
+   "alias": [
+    "Aeropuerto, Aeronavegación e Impacto Ambiental"
+   ]
+  },
+  {
+   "o": 50,
+   "nombre": "Proyecto Final",
+   "nivel": 6,
+   "hs": 3
+  },
+  {
+   "o": 101,
+   "nombre": "Aeroelasticidad (Elec.)",
+   "nivel": 5,
+   "hs": 5,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 102,
+   "nombre": "Comunicación, Liderazgo e Innovación en Proyectos Tecnológicos (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true,
+   "alias": [
+    "Comunicación, Liderazgo e Innovación de Proyectos Tecnologícos",
+    "Comunicación, Liderazgo e Innovación de Proyectos Tecnológicos"
+   ]
+  },
+  {
+   "o": 103,
+   "nombre": "Dinámica de los Fluidos Computacional (Elec.)",
+   "nivel": 5,
+   "hs": 5,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 104,
+   "nombre": "Gestión Aerocomercial (Elec.)",
+   "nivel": 5,
+   "hs": 5,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 105,
+   "nombre": "Identificación de Sistemas Dinámicos (Elec.)",
+   "nivel": 5,
+   "hs": 5,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 106,
+   "nombre": "Investigación de Accidentes Aeronáuticos y Espaciales (Elec.)",
+   "nivel": 6,
+   "hs": 5,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 107,
+   "nombre": "Seguridad, Higiene y Medioambiente (Elec.)",
+   "nivel": 5,
+   "hs": 2,
+   "electiva": true
+  },
+  {
+   "o": 108,
+   "nombre": "Valuación de Activos para Empresas Industriales (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 109,
+   "nombre": "Industria 4.0 (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 110,
+   "nombre": "Fundamentos de la Inteligencia Artificial (Elec.)",
+   "nivel": 4,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 111,
+   "nombre": "Electrónica Aplicada a Sistemas Aeroespaciales (Elec.)",
+   "nivel": 5,
+   "hs": 5,
+   "electiva": true,
+   "cuatrimestral": true
+  }
+ ],
+ "correlativas": {
+  "3": {
+   "c": [
+    1,
+    2,
+    4
+   ],
+   "a": []
+  },
+  "10": {
+   "c": [
+    1,
+    5,
+    6
+   ],
+   "a": []
+  },
+  "11": {
+   "c": [
+    4,
+    5,
+    6
+   ],
+   "a": []
+  },
+  "12": {
+   "c": [
+    6,
+    7
+   ],
+   "a": []
+  },
+  "13": {
+   "c": [
+    2,
+    5
+   ],
+   "a": []
+  },
+  "14": {
+   "c": [
+    4,
+    5
+   ],
+   "a": []
+  },
+  "15": {
+   "c": [
+    4,
+    5,
+    6
+   ],
+   "a": []
+  },
+  "16": {
+   "c": [
+    5,
+    6
+   ],
+   "a": []
+  },
+  "17": {
+   "c": [
+    4,
+    5
+   ],
+   "a": []
+  },
+  "18": {
+   "c": [
+    1,
+    5
+   ],
+   "a": []
+  },
+  "19": {
+   "c": [
+    10,
+    13,
+    14
+   ],
+   "a": [
+    1,
+    4,
+    5
+   ]
+  },
+  "20": {
+   "c": [
+    10,
+    11,
+    19
+   ],
+   "a": [
+    3,
+    13
+   ]
+  },
+  "21": {
+   "c": [
+    10,
+    11
+   ],
+   "a": []
+  },
+  "22": {
+   "c": [
+    14,
+    16
+   ],
+   "a": [
+    4,
+    5,
+    6
+   ]
+  },
+  "23": {
+   "c": [
+    15
+   ],
+   "a": [
+    6,
+    14
+   ]
+  },
+  "24": {
+   "c": [
+    14,
+    16
+   ],
+   "a": [
+    4,
+    5,
+    6
+   ]
+  },
+  "25": {
+   "c": [
+    13,
+    17,
+    18
+   ],
+   "a": [
+    8
+   ]
+  },
+  "26": {
+   "c": [
+    10,
+    15
+   ],
+   "a": [
+    14,
+    16
+   ]
+  },
+  "27": {
+   "c": [
+    11,
+    12,
+    14
+   ],
+   "a": [
+    1,
+    7
+   ]
+  },
+  "28": {
+   "c": [
+    22,
+    26
+   ],
+   "a": [
+    10,
+    12,
+    15
+   ]
+  },
+  "29": {
+   "c": [
+    22,
+    24,
+    26,
+    31
+   ],
+   "a": [
+    10,
+    12
+   ]
+  },
+  "30": {
+   "c": [
+    19,
+    21,
+    23
+   ],
+   "a": [
+    11,
+    12,
+    13
+   ]
+  },
+  "31": {
+   "c": [
+    21
+   ],
+   "a": [
+    3,
+    12,
+    15
+   ]
+  },
+  "32": {
+   "c": [
+    20,
+    22,
+    24
+   ],
+   "a": [
+    15,
+    19
+   ]
+  },
+  "33": {
+   "c": [
+    23,
+    24,
+    26
+   ],
+   "a": [
+    15,
+    16,
+    19
+   ]
+  },
+  "34": {
+   "c": [
+    22,
+    24,
+    26
+   ],
+   "a": [
+    15,
+    16,
+    19
+   ]
+  },
+  "35": {
+   "c": [
+    21,
+    27
+   ],
+   "a": [
+    12
+   ]
+  },
+  "36": {
+   "c": [
+    20
+   ],
+   "a": [
+    10,
+    15,
+    19
+   ]
+  },
+  "37": {
+   "c": [
+    9
+   ],
+   "a": []
+  },
+  "38": {
+   "c": [
+    25,
+    31,
+    35
+   ],
+   "a": [
+    10,
+    18,
+    27
+   ]
+  },
+  "39": {
+   "c": [
+    20,
+    24,
+    26
+   ],
+   "a": [
+    10
+   ]
+  },
+  "40": {
+   "c": [
+    39,
+    32,
+    33
+   ],
+   "a": [
+    10,
+    20
+   ]
+  },
+  "41": {
+   "c": [
+    30,
+    33,
+    35
+   ],
+   "a": [
+    21,
+    23
+   ]
+  },
+  "42": {
+   "c": [
+    28,
+    31,
+    33
+   ],
+   "a": [
+    21,
+    24,
+    26
+   ]
+  },
+  "43": {
+   "c": [
+    28,
+    32,
+    33,
+    36
+   ],
+   "a": [
+    21,
+    24,
+    26,
+    27
+   ]
+  },
+  "44": {
+   "c": [
+    28,
+    30,
+    32,
+    36
+   ],
+   "a": [
+    21,
+    24,
+    26,
+    27
+   ]
+  },
+  "45": {
+   "c": [
+    25
+   ],
+   "a": [
+    10
+   ]
+  },
+  "46": {
+   "c": [
+    28,
+    33
+   ],
+   "a": [
+    10,
+    25
+   ]
+  },
+  "47": {
+   "c": [
+    41,
+    43,
+    44
+   ],
+   "a": [
+    28,
+    30,
+    35
+   ]
+  },
+  "48": {
+   "c": [
+    39,
+    41,
+    46
+   ],
+   "a": [
+    10,
+    25,
+    28
+   ]
+  },
+  "49": {
+   "c": [
+    39,
+    41,
+    46
+   ],
+   "a": [
+    25,
+    28,
+    34
+   ]
+  },
+  "50": {
+   "c": [
+    39,
+    41,
+    43,
+    44
+   ],
+   "a": [
+    28,
+    35
+   ]
+  },
+  "101": {
+   "c": [
+    26,
+    30
+   ],
+   "a": [
+    21
+   ]
+  },
+  "102": {
+   "c": [
+    45
+   ],
+   "a": []
+  },
+  "103": {
+   "c": [
+    26,
+    23,
+    30
+   ],
+   "a": [
+    20
+   ]
+  },
+  "104": {
+   "c": [
+    28
+   ],
+   "a": [
+    18
+   ]
+  },
+  "105": {
+   "c": [
+    32,
+    22
+   ],
+   "a": [
+    15,
+    17
+   ]
+  },
+  "106": {
+   "c": [
+    46,
+    49,
+    48
+   ],
+   "a": [
+    28,
+    32,
+    34
+   ]
+  },
+  "107": {
+   "c": [
+    25,
+    28
+   ],
+   "a": [
+    7,
+    8
+   ]
+  },
+  "108": {
+   "c": [
+    25
+   ],
+   "a": [
+    18
+   ]
+  },
+  "109": {
+   "c": [
+    25
+   ],
+   "a": [
+    19,
+    18
+   ]
+  },
+  "110": {
+   "c": [
+    20
+   ],
+   "a": [
+    17
+   ]
+  }
+ },
+ "reglasEspeciales": {
+  "50": "Para rendir Proyecto Final se requieren aprobadas todas las asignaturas previas del plan.",
+  "101": "Res. CD 480/2025, Plan 2023, vigencia 2026-2029.",
+  "102": "Res. CD 480/2025, Plan 2023, vigencia 2026-2029. El programa escribe «Legislación»; se vinculó con Legislación y Ejercicio Profesional por la equivalencia de la Ord. 1927.",
+  "103": "Res. CD 480/2025, Plan 2023, vigencia 2026-2029.",
+  "104": "Res. CD 480/2025, Plan 2023, vigencia 2026-2029. «Sistemas del Avión» se vinculó con Sistemas de Vehículos Aéreos y Espaciales por la equivalencia de la Ord. 1927.",
+  "105": "Res. CD 480/2025, Plan 2023, vigencia 2026-2029. Las denominaciones del programa se adaptaron a las equivalencias del plan 2023.",
+  "106": "Res. CD 480/2025, Plan 2023, vigencia 2026-2029. Las denominaciones del programa se adaptaron a las equivalencias del plan 2023.",
+  "107": "Res. CD 480/2025, Plan 2023, vigencia 2026-2029.",
+  "108": "Res. CD 480/2025, Plan 2023, vigencia 2026-2029.",
+  "109": "Res. CD 231/2024, vigencia 2024-2027. La resolución dice Plan 2003, pero los horarios FRH 2026 la publican también bajo Plan 2023; verificá en el Departamento.",
+  "110": "Res. CD 241/2024, Plan 2023, vigencia 2024-2027.",
+  "111": "La materia figura en los horarios FRH 2026 para el Plan 2023, pero no se aportó su programa analítico. No se cargaron correlativas: verificá en el Departamento antes de inscribirte.",
+  "pps": "La Práctica Profesional Supervisada (150 hs reloj) exige los requisitos académicos para inscribirse a Análisis y Diseño de Misiles y Lanzadores (integradora de 5.º nivel).",
+  "electivas": "Se deben cubrir 4 hs cátedra semanales anualizadas de electivas (96 hs reloj); las cuatrimestrales computan la mitad."
+ }
+}

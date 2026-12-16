@@ -2,7 +2,7 @@
    Guarda la app en el dispositivo para que abra sin internet.
    VERSION la reescribe construir_app.py en cada compilación: al cambiar, el
    navegador descarta la caché vieja y todos reciben la versión nueva. */
-const VERSION = "2026.20260814.c8174fe7";
+const VERSION = "2026.20261216.1f7e89f5";
 const CACHE = "planificador-" + VERSION;
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
@@ -29,6 +29,18 @@ self.addEventListener("fetch", e => {
       fetch(req)
         .then(r => { caches.open(CACHE).then(c => c.put("./index.html", r.clone())); return r; })
         .catch(() => caches.match("./index.html").then(r => r || caches.match("./")))
+    );
+    return;
+  }
+
+  // Los horarios cambian seguido: red primero, y la última copia buena si no hay internet.
+  // Con «caché primero» quedarían congelados en los del primer día.
+  if (new URL(req.url).pathname.endsWith("/horarios.json")) {
+    e.respondWith(
+      fetch(req).then(r => {
+        if (r.ok && !r.redirected) { const copia = r.clone(); caches.open(CACHE).then(c => c.put(req, copia)); }
+        return r;
+      }).catch(() => caches.match(req).then(r => r || new Response("", { status: 504, statusText: "Sin conexión" })))
     );
     return;
   }

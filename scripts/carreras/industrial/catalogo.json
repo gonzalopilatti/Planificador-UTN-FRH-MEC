@@ -1,0 +1,872 @@
+{
+ "carrera": "Ingeniería Industrial - UTN FRH - Plan 2023 (Ord. 1908/2141)",
+ "_comentario_integradoraFinal": "Nº de orden de la integradora de cierre de la carrera: para rendirla hacen falta TODAS las obligatorias previas, regla que la ordenanza escribe en prosa y no en la tabla.",
+ "integradoraFinal": 42,
+ "_comentario_electivasHs": "Horas cátedra semanales de electivas que exige el plan (Ord. 1908: 10 hs / 240 hs reloj).",
+ "electivasHs": 10,
+ "_comentario_excepcionHs": "Umbral de la excepción de correlativas para cursar (Ord. 1549, punto 5.3.1, texto de la Ord. 1872): se habilita cuando lo que falta aprobar no supera la carga del último nivel. En horas cátedra semanales, en las mismas unidades que este catálogo. Ord. 1908: el total del 5.º nivel es 24 hs (576 h reloj) y las electivas (10 hs, 240 h) figuran en una línea aparte, después de ese total. Se toma la lectura literal, sin electivas (decisión del 22/09/2026); con ellas serían 34.",
+ "excepcionHs": 24,
+ "materias": [
+  {
+   "o": 1,
+   "nombre": "Análisis Matemático I",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 2,
+   "nombre": "Química General",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 3,
+   "nombre": "Sistemas de Representación",
+   "nivel": 1,
+   "hs": 3
+  },
+  {
+   "o": 4,
+   "nombre": "Informática I",
+   "nivel": 1,
+   "hs": 3
+  },
+  {
+   "o": 5,
+   "nombre": "Pensamiento Sistémico",
+   "nivel": 1,
+   "hs": 3
+  },
+  {
+   "o": 6,
+   "nombre": "Física I",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 7,
+   "nombre": "Algebra y Geometría Analítica",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 8,
+   "nombre": "Ingeniería y Sociedad",
+   "nivel": 1,
+   "hs": 2
+  },
+  {
+   "o": 9,
+   "nombre": "Análisis Matemático II",
+   "nivel": 2,
+   "hs": 5
+  },
+  {
+   "o": 10,
+   "nombre": "Administración General",
+   "nivel": 2,
+   "hs": 4
+  },
+  {
+   "o": 11,
+   "nombre": "Probabilidad y Estadística",
+   "nivel": 2,
+   "hs": 3
+  },
+  {
+   "o": 12,
+   "nombre": "Ciencia de los Materiales",
+   "nivel": 2,
+   "hs": 4
+  },
+  {
+   "o": 13,
+   "nombre": "Física II",
+   "nivel": 2,
+   "hs": 5
+  },
+  {
+   "o": 14,
+   "nombre": "Economía General",
+   "nivel": 2,
+   "hs": 4
+  },
+  {
+   "o": 15,
+   "nombre": "Informática II",
+   "nivel": 2,
+   "hs": 3
+  },
+  {
+   "o": 16,
+   "nombre": "Ingles I",
+   "nivel": 2,
+   "hs": 2
+  },
+  {
+   "o": 17,
+   "nombre": "Costos y Presupuestos",
+   "nivel": 3,
+   "hs": 3
+  },
+  {
+   "o": 18,
+   "nombre": "Estudio del Trabajo",
+   "nivel": 3,
+   "hs": 4
+  },
+  {
+   "o": 19,
+   "nombre": "Comercialización",
+   "nivel": 3,
+   "hs": 3
+  },
+  {
+   "o": 20,
+   "nombre": "Termodinámica y Máquinas Térmicas",
+   "nivel": 3,
+   "hs": 4
+  },
+  {
+   "o": 21,
+   "nombre": "Estática y Resistencia de Materiales",
+   "nivel": 3,
+   "hs": 4
+  },
+  {
+   "o": 22,
+   "nombre": "Mecánica de los Fluidos",
+   "nivel": 3,
+   "hs": 3
+  },
+  {
+   "o": 23,
+   "nombre": "Economía de la Empresa",
+   "nivel": 3,
+   "hs": 3
+  },
+  {
+   "o": 24,
+   "nombre": "Electrotecnia y Máquinas Eléctricas",
+   "nivel": 3,
+   "hs": 5
+  },
+  {
+   "o": 25,
+   "nombre": "Análisis Numérico y Cálculo Avanzado",
+   "nivel": 3,
+   "hs": 2
+  },
+  {
+   "o": 26,
+   "nombre": "Seguridad, Higiene e Ingeniería Ambiental",
+   "nivel": 4,
+   "hs": 3
+  },
+  {
+   "o": 27,
+   "nombre": "Investigación Operativa",
+   "nivel": 4,
+   "hs": 4
+  },
+  {
+   "o": 28,
+   "nombre": "Procesos Industriales",
+   "nivel": 4,
+   "hs": 5
+  },
+  {
+   "o": 29,
+   "nombre": "Mecánica y Mecanismos",
+   "nivel": 4,
+   "hs": 3
+  },
+  {
+   "o": 30,
+   "nombre": "Evaluación de Proyectos",
+   "nivel": 4,
+   "hs": 5
+  },
+  {
+   "o": 31,
+   "nombre": "Planificación y Control de la Producción",
+   "nivel": 4,
+   "hs": 4
+  },
+  {
+   "o": 32,
+   "nombre": "Diseño de Producto",
+   "nivel": 4,
+   "hs": 2,
+   "alias": [
+    "Diseño del Producto"
+   ]
+  },
+  {
+   "o": 33,
+   "nombre": "Ingles II",
+   "nivel": 4,
+   "hs": 2
+  },
+  {
+   "o": 34,
+   "nombre": "Instalaciones Industriales",
+   "nivel": 4,
+   "hs": 3
+  },
+  {
+   "o": 35,
+   "nombre": "Legislación",
+   "nivel": 4,
+   "hs": 2
+  },
+  {
+   "o": 36,
+   "nombre": "Mantenimiento",
+   "nivel": 5,
+   "hs": 3
+  },
+  {
+   "o": 37,
+   "nombre": "Manejo de Materiales y Distribución en plantas",
+   "nivel": 5,
+   "hs": 3,
+   "alias": [
+    "Manejo de Materiales y Distribución de Plantas"
+   ]
+  },
+  {
+   "o": 38,
+   "nombre": "Comercio Exterior",
+   "nivel": 5,
+   "hs": 3
+  },
+  {
+   "o": 39,
+   "nombre": "Relaciones Industriales",
+   "nivel": 5,
+   "hs": 3
+  },
+  {
+   "o": 40,
+   "nombre": "Ingeniería en Calidad",
+   "nivel": 5,
+   "hs": 3
+  },
+  {
+   "o": 41,
+   "nombre": "Control de Gestión",
+   "nivel": 5,
+   "hs": 3
+  },
+  {
+   "o": 42,
+   "nombre": "Proyecto Final",
+   "nivel": 5,
+   "hs": 6
+  },
+  {
+   "o": 101,
+   "nombre": "Automatización y Control (Elec.)",
+   "nivel": 5,
+   "hs": 3,
+   "electiva": true,
+   "cuatrimestral": false
+  },
+  {
+   "o": 102,
+   "nombre": "Dirección de Proyectos (Elec.)",
+   "nivel": 5,
+   "hs": 3,
+   "electiva": true,
+   "cuatrimestral": false
+  },
+  {
+   "o": 103,
+   "nombre": "Gerenciamiento (Elec.)",
+   "nivel": 5,
+   "hs": 3,
+   "electiva": true,
+   "cuatrimestral": false
+  },
+  {
+   "o": 104,
+   "nombre": "Logística Empresaria (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": false
+  },
+  {
+   "o": 105,
+   "nombre": "Sistemas Integrados de Gestión (Elec.)",
+   "nivel": 5,
+   "hs": 3,
+   "electiva": true,
+   "cuatrimestral": false,
+   "alias": [
+    "Sistemas de Gestión Integrados"
+   ]
+  },
+  {
+   "o": 106,
+   "nombre": "Eficiencia Energética e Ingeniería Ambiental (Elec.)",
+   "nivel": 5,
+   "hs": 2,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 107,
+   "nombre": "Explotación de Servicios de Pasajeros (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 108,
+   "nombre": "Introducción al Desgaste Mecánico (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 109,
+   "nombre": "Introducción a las Finanzas (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true,
+   "alias": [
+    "Introducción a Finanzas"
+   ]
+  },
+  {
+   "o": 110,
+   "nombre": "Planificación de Sistemas de Transporte (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 111,
+   "nombre": "Valuación de Activos para Empresas Industriales (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true,
+   "alias": [
+    "Valuación de activos para empresas"
+   ]
+  },
+  {
+   "o": 112,
+   "nombre": "Industria 4.0 (Elec.)",
+   "nivel": 4,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 113,
+   "nombre": "Comunicación, Liderazgo e Innovación en Proyectos Tecnológicos (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true,
+   "alias": [
+    "Comunicacion, Liderazgo e Innovacion"
+   ]
+  },
+  {
+   "o": 114,
+   "nombre": "Introducción a la Inteligencia Artificial (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true
+  },
+  {
+   "o": 115,
+   "nombre": "Introducción a las Energías Renovables (Elec.)",
+   "nivel": 5,
+   "hs": 4,
+   "electiva": true,
+   "cuatrimestral": true
+  }
+ ],
+ "correlativas": {
+  "9": {
+   "c": [
+    1,
+    7
+   ],
+   "a": []
+  },
+  "10": {
+   "c": [
+    4,
+    5,
+    7,
+    8
+   ],
+   "a": []
+  },
+  "11": {
+   "c": [
+    1,
+    7
+   ],
+   "a": []
+  },
+  "12": {
+   "c": [
+    2,
+    6
+   ],
+   "a": []
+  },
+  "13": {
+   "c": [
+    1,
+    6
+   ],
+   "a": []
+  },
+  "14": {
+   "c": [
+    1,
+    5,
+    8
+   ],
+   "a": []
+  },
+  "15": {
+   "c": [
+    4
+   ],
+   "a": []
+  },
+  "17": {
+   "c": [
+    10,
+    14
+   ],
+   "a": [
+    1,
+    4,
+    5,
+    7,
+    8
+   ]
+  },
+  "18": {
+   "c": [
+    10,
+    11
+   ],
+   "a": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    8
+   ]
+  },
+  "19": {
+   "c": [
+    10,
+    11,
+    14
+   ],
+   "a": [
+    1,
+    4,
+    5,
+    7,
+    8
+   ]
+  },
+  "20": {
+   "c": [
+    2,
+    13
+   ],
+   "a": [
+    1,
+    6
+   ]
+  },
+  "21": {
+   "c": [
+    9,
+    12
+   ],
+   "a": [
+    1,
+    2,
+    6,
+    7
+   ]
+  },
+  "22": {
+   "c": [
+    9
+   ],
+   "a": [
+    1,
+    6,
+    7
+   ]
+  },
+  "23": {
+   "c": [
+    10,
+    14
+   ],
+   "a": [
+    1,
+    4,
+    5,
+    7,
+    8
+   ]
+  },
+  "24": {
+   "c": [
+    13
+   ],
+   "a": [
+    1,
+    6
+   ]
+  },
+  "25": {
+   "c": [
+    9
+   ],
+   "a": [
+    1,
+    7
+   ]
+  },
+  "26": {
+   "c": [
+    18
+   ],
+   "a": [
+    10,
+    11
+   ]
+  },
+  "27": {
+   "c": [
+    9,
+    11,
+    25
+   ],
+   "a": [
+    1,
+    7
+   ]
+  },
+  "28": {
+   "c": [
+    18,
+    20,
+    24
+   ],
+   "a": [
+    2,
+    10,
+    12,
+    13
+   ]
+  },
+  "29": {
+   "c": [
+    9
+   ],
+   "a": [
+    1,
+    6,
+    7
+   ]
+  },
+  "30": {
+   "c": [
+    17,
+    18,
+    19,
+    23
+   ],
+   "a": [
+    10,
+    11,
+    14,
+    16
+   ]
+  },
+  "31": {
+   "c": [
+    18
+   ],
+   "a": [
+    10,
+    11
+   ]
+  },
+  "32": {
+   "c": [
+    15,
+    19
+   ],
+   "a": [
+    3,
+    4,
+    10,
+    11,
+    14
+   ]
+  },
+  "33": {
+   "c": [
+    16
+   ],
+   "a": []
+  },
+  "34": {
+   "c": [
+    20,
+    21,
+    22,
+    24
+   ],
+   "a": [
+    2,
+    9,
+    12,
+    13
+   ]
+  },
+  "35": {
+   "c": [],
+   "a": [
+    10
+   ]
+  },
+  "36": {
+   "c": [
+    34
+   ],
+   "a": [
+    20,
+    21,
+    24
+   ]
+  },
+  "37": {
+   "c": [
+    18,
+    29
+   ],
+   "a": [
+    9,
+    10,
+    21
+   ]
+  },
+  "38": {
+   "c": [
+    30
+   ],
+   "a": [
+    18,
+    19,
+    23
+   ]
+  },
+  "39": {
+   "c": [
+    18
+   ],
+   "a": [
+    10,
+    11
+   ]
+  },
+  "40": {
+   "c": [
+    18
+   ],
+   "a": [
+    10,
+    11
+   ]
+  },
+  "41": {
+   "c": [
+    17,
+    23
+   ],
+   "a": [
+    10,
+    14
+   ]
+  },
+  "42": {
+   "c": [
+    25,
+    26,
+    27,
+    28,
+    30,
+    31
+   ],
+   "a": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    33
+   ]
+  },
+  "101": {
+   "c": [
+    24
+   ],
+   "a": [
+    13
+   ]
+  },
+  "102": {
+   "c": [
+    30,
+    31
+   ],
+   "a": [
+    10,
+    23,
+    17
+   ]
+  },
+  "103": {
+   "c": [
+    23,
+    17
+   ],
+   "a": [
+    10,
+    14
+   ]
+  },
+  "104": {
+   "c": [
+    18
+   ],
+   "a": []
+  },
+  "105": {
+   "c": [
+    18
+   ],
+   "a": []
+  },
+  "106": {
+   "c": [
+    28,
+    29,
+    30,
+    22,
+    24
+   ],
+   "a": []
+  },
+  "107": {
+   "c": [
+    21,
+    18,
+    27
+   ],
+   "a": []
+  },
+  "108": {
+   "c": [
+    12,
+    29,
+    22,
+    18
+   ],
+   "a": []
+  },
+  "109": {
+   "c": [
+    23,
+    17
+   ],
+   "a": [
+    10,
+    14
+   ]
+  },
+  "110": {
+   "c": [
+    11,
+    25,
+    31,
+    27,
+    18,
+    34
+   ],
+   "a": []
+  },
+  "111": {
+   "c": [
+    23,
+    18,
+    17,
+    34
+   ],
+   "a": []
+  },
+  "112": {
+   "c": [
+    18,
+    15,
+    25
+   ],
+   "a": [
+    11,
+    7,
+    9
+   ]
+  }
+ },
+ "reglasEspeciales": {
+  "101": "Res. CD 136/2021 (programa del plan 2007, vigencia 2022-2025). Verificá en el Departamento antes de inscribirte.",
+  "102": "Res. CD 136/2021 (programa del plan 2007, vigencia 2022-2025). Verificá en el Departamento antes de inscribirte.",
+  "103": "Res. CD 136/2021 (programa del plan 2007, vigencia 2022-2025). Verificá en el Departamento antes de inscribirte.",
+  "104": "Res. CD 136/2021 (programa del plan 2007, vigencia 2022-2025). Verificá en el Departamento antes de inscribirte.",
+  "105": "Res. CD 136/2021 (programa del plan 2007, vigencia 2022-2025). El programa la llama «Sistemas de Gestión Integrados».",
+  "106": "Res. CD 136/2021 (programa del plan 2007, vigencia 2022-2025). Verificá en el Departamento antes de inscribirte.",
+  "107": "Programa analítico del Departamento (2023). Es una electiva de Ingeniería Ferroviaria incorporada como opción para Industrial.",
+  "108": "Programa analítico del Departamento (2023). Para rendirla el programa solo exige aprobadas Ciencia de los Materiales y Mecánica de los Fluidos; acá se toma el criterio más exigente.",
+  "109": "Programa analítico del Departamento (plan 2007).",
+  "110": "Programa analítico del Departamento (2023). Para rendirla el programa solo exige tres aprobadas; acá se toma el criterio más exigente.",
+  "111": "Programa analítico del Departamento (2023).",
+  "112": "Programa analítico del Departamento (2024).",
+  "113": "Todavía no cargamos sus correlativas: no tenemos el programa analítico de esta electiva para Industrial. Consultá en el Departamento.",
+  "114": "Todavía no cargamos sus correlativas: el programa que tenemos corresponde a Ingeniería Aeronáutica, que es otra asignatura.",
+  "115": "Todavía no cargamos sus correlativas: la Res. CD 136/2021 la aprueba para Industrial pero no tenemos su programa analítico.",
+  "42": "Para rendir Proyecto Final se requieren aprobadas TODAS las asignaturas previas del plan.",
+  "pps": "La Práctica Profesional Supervisada (200 hs) exige los mismos requisitos que la inscripción a Proyecto Final.",
+  "electivas": "Se deben cubrir 10 hs cátedra semanales de electivas (240 hs reloj); las cuatrimestrales computan la mitad."
+ }
+}

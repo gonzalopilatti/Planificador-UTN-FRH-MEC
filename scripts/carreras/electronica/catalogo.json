@@ -1,0 +1,742 @@
+{
+ "carrera": "Ingeniería Electrónica",
+ "_generado": "Correlativas y niveles de Ord. 1850 revisados contra la tabla aportada; horas de Ord. 1849; PPS de Res. CD FRH 324/2023; electivas de resoluciones particulares.",
+ "integradoraFinal": 37,
+ "electivasHs": 8,
+ "_comentario_excepcionHs": "Umbral de la excepción de correlativas para cursar (Ord. 1549, punto 5.3.1, texto de la Ord. 1872): se habilita cuando lo que falta aprobar no supera la carga del último nivel. En horas cátedra semanales, en las mismas unidades que este catálogo. Carrera de cinco años y medio: se toman los tres últimos semestres. Ord. 1849: 5.º nivel 30 hs (720 h reloj) + 6.º nivel 15 hs (Economía 3, Proyecto Final 4, electivas 8; 360 h) = 45 (1080 h reloj).",
+ "excepcionHs": 45,
+ "materias": [
+  {
+   "o": 1,
+   "nombre": "Informática I",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 2,
+   "nombre": "Álgebra y Geometría Analítica",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 3,
+   "nombre": "Análisis Matemático I",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 4,
+   "nombre": "Ingeniería y Sociedad",
+   "nivel": 1,
+   "hs": 2
+  },
+  {
+   "o": 5,
+   "nombre": "Análisis Matemático II",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 6,
+   "nombre": "Física I",
+   "nivel": 1,
+   "hs": 5
+  },
+  {
+   "o": 7,
+   "nombre": "Diseño Asistido por Computadora",
+   "nivel": 1,
+   "hs": 3
+  },
+  {
+   "o": 8,
+   "nombre": "Informática II",
+   "nivel": 2,
+   "hs": 5
+  },
+  {
+   "o": 9,
+   "nombre": "Análisis de Señales y Sistemas",
+   "nivel": 2,
+   "hs": 6
+  },
+  {
+   "o": 10,
+   "nombre": "Química General",
+   "nivel": 2,
+   "hs": 5
+  },
+  {
+   "o": 11,
+   "nombre": "Física II",
+   "nivel": 2,
+   "hs": 5
+  },
+  {
+   "o": 12,
+   "nombre": "Probabilidad y Estadística",
+   "nivel": 2,
+   "hs": 3
+  },
+  {
+   "o": 13,
+   "nombre": "Física Electrónica",
+   "nivel": 2,
+   "hs": 5
+  },
+  {
+   "o": 14,
+   "nombre": "Inglés I",
+   "nivel": 2,
+   "hs": 2
+  },
+  {
+   "o": 15,
+   "nombre": "Teoría de los Circuitos I",
+   "nivel": 3,
+   "hs": 6,
+   "alias": [
+    "Teoría de Circuitos I"
+   ]
+  },
+  {
+   "o": 16,
+   "nombre": "Técnicas Digitales I",
+   "nivel": 3,
+   "hs": 4
+  },
+  {
+   "o": 17,
+   "nombre": "Dispositivos Electrónicos",
+   "nivel": 3,
+   "hs": 5
+  },
+  {
+   "o": 18,
+   "nombre": "Legislación",
+   "nivel": 3,
+   "hs": 2
+  },
+  {
+   "o": 19,
+   "nombre": "Electrónica Aplicada I",
+   "nivel": 3,
+   "hs": 5
+  },
+  {
+   "o": 20,
+   "nombre": "Medios de Enlace",
+   "nivel": 3,
+   "hs": 4
+  },
+  {
+   "o": 21,
+   "nombre": "Inglés II",
+   "nivel": 3,
+   "hs": 2
+  },
+  {
+   "o": 22,
+   "nombre": "Técnicas Digitales II",
+   "nivel": 4,
+   "hs": 5
+  },
+  {
+   "o": 23,
+   "nombre": "Medidas Electrónicas I",
+   "nivel": 4,
+   "hs": 5
+  },
+  {
+   "o": 24,
+   "nombre": "Teoría de los Circuitos II",
+   "nivel": 4,
+   "hs": 5,
+   "alias": [
+    "Teoría de Circuitos II"
+   ]
+  },
+  {
+   "o": 25,
+   "nombre": "Máquinas e Instalaciones Eléctricas",
+   "nivel": 4,
+   "hs": 4
+  },
+  {
+   "o": 26,
+   "nombre": "Sistemas de Comunicaciones",
+   "nivel": 4,
+   "hs": 4
+  },
+  {
+   "o": 27,
+   "nombre": "Electrónica Aplicada II",
+   "nivel": 4,
+   "hs": 5
+  },
+  {
+   "o": 28,
+   "nombre": "Seguridad, Higiene y Medio Ambiente",
+   "nivel": 4,
+   "hs": 2
+  },
+  {
+   "o": 29,
+   "nombre": "Técnicas Digitales III",
+   "nivel": 5,
+   "hs": 5
+  },
+  {
+   "o": 30,
+   "nombre": "Medidas Electrónicas II",
+   "nivel": 5,
+   "hs": 5
+  },
+  {
+   "o": 31,
+   "nombre": "Sistemas de Control",
+   "nivel": 5,
+   "hs": 4
+  },
+  {
+   "o": 32,
+   "nombre": "Electrónica Aplicada III",
+   "nivel": 5,
+   "hs": 5
+  },
+  {
+   "o": 33,
+   "nombre": "Tecnología Electrónica",
+   "nivel": 5,
+   "hs": 5
+  },
+  {
+   "o": 34,
+   "nombre": "Electrónica de Potencia",
+   "nivel": 5,
+   "hs": 4
+  },
+  {
+   "o": 35,
+   "nombre": "Organización Industrial",
+   "nivel": 5,
+   "hs": 2
+  },
+  {
+   "o": 36,
+   "nombre": "Economía",
+   "nivel": 6,
+   "hs": 3
+  },
+  {
+   "o": 37,
+   "nombre": "Proyecto Final",
+   "nivel": 6,
+   "hs": 4
+  },
+  {
+   "o": 101,
+   "nombre": "Introducción al Análisis de Señales y Sistemas (Elec.)",
+   "nivel": 2,
+  "hs": 2,
+  "electiva": true,
+  "cuatrimestral": false
+  },
+  {
+   "o": 102,
+   "nombre": "Marketing (Elec.)",
+   "nivel": 2,
+  "hs": 2,
+  "electiva": true,
+  "cuatrimestral": false
+  },
+  {
+   "o": 103,
+   "nombre": "Agroelectrónica (Elec.)",
+   "nivel": 6,
+  "hs": 4,
+  "electiva": true,
+  "cuatrimestral": true
+  },
+  {
+   "o": 104,
+   "nombre": "Automatización y Control (Elec.)",
+   "nivel": 6,
+  "hs": 3,
+  "electiva": true,
+  "cuatrimestral": false
+  },
+  {
+   "o": 105,
+   "nombre": "Instrumentación Biomédica (Elec.)",
+   "nivel": 5,
+  "hs": 4,
+  "electiva": true,
+  "cuatrimestral": true
+  },
+  {
+   "o": 106,
+   "nombre": "Introducción a la Energía Eólica (Elec.)",
+   "nivel": 6,
+  "hs": 4,
+  "electiva": true,
+  "cuatrimestral": true
+  },
+  {
+   "o": 107,
+   "nombre": "Multiplexación de Señales Digitales (Elec.)",
+   "nivel": 6,
+  "hs": 4,
+  "electiva": true,
+  "cuatrimestral": true
+  },
+  {
+   "o": 108,
+   "nombre": "Procesamiento Digital de Señales (Elec.)",
+   "nivel": 6,
+  "hs": 4,
+  "electiva": true,
+  "cuatrimestral": true
+  },
+  {
+   "o": 109,
+   "nombre": "Recubrimientos Especiales de Última Generación (Elec.)",
+   "nivel": 6,
+  "hs": 4,
+  "electiva": true,
+  "cuatrimestral": true
+  },
+  {
+   "o": 110,
+   "nombre": "Servomecanismos y Robótica (Elec.)",
+   "nivel": 6,
+  "hs": 4,
+  "electiva": true,
+  "cuatrimestral": false
+  },
+  {
+   "o": 111,
+   "nombre": "Radares (Elec.)",
+   "nivel": 6,
+  "hs": 4,
+  "electiva": true,
+  "cuatrimestral": true
+  },
+  {
+   "o": 112,
+   "nombre": "Introducción a la Inteligencia Artificial (Elec.)",
+   "nivel": 4,
+   "hs": 4,
+  "electiva": true,
+  "cuatrimestral": true,
+  "alias": [
+    "Fundamentos de la Inteligencia Artificial (Elec.)"
+   ]
+  },
+  {
+   "o": 113,
+   "nombre": "Comunicación, Liderazgo e Innovación en Proyectos Tecnológicos (Elec.)",
+   "nivel": 6,
+  "hs": 4,
+  "electiva": true,
+  "cuatrimestral": true
+  }
+ ],
+ "correlativas": {
+  "5": {
+   "c": [
+    2,
+    3
+   ],
+   "a": []
+  },
+  "8": {
+   "c": [
+    1,
+    2,
+    3
+   ],
+   "a": []
+  },
+  "9": {
+   "c": [
+    5
+   ],
+   "a": [
+    2,
+    3
+   ]
+  },
+  "11": {
+   "c": [
+    3,
+    6
+   ],
+   "a": []
+  },
+  "12": {
+   "c": [
+    2,
+    3
+   ],
+   "a": []
+  },
+  "13": {
+   "c": [
+    11
+   ],
+   "a": [
+    2,
+    3,
+    6
+   ]
+  },
+  "15": {
+   "c": [
+    5,
+    11
+   ],
+   "a": [
+    3,
+    6
+   ]
+  },
+  "16": {
+   "c": [
+    1
+   ],
+   "a": [
+    2
+   ]
+  },
+  "17": {
+   "c": [
+    1,
+    3,
+    10
+   ],
+   "a": []
+  },
+  "18": {
+   "c": [
+    8
+   ],
+   "a": [
+    4
+   ]
+  },
+  "19": {
+   "c": [
+    10,
+    11
+   ],
+   "a": [
+    1,
+    3,
+    6
+   ]
+  },
+  "20": {
+   "c": [
+    5,
+    11
+   ],
+   "a": [
+    2,
+    3,
+    6
+   ]
+  },
+  "21": {
+   "c": [],
+   "a": [
+    14
+   ]
+  },
+  "22": {
+   "c": [
+    8,
+    16,
+    19
+   ],
+   "a": [
+    10,
+    11
+   ]
+  },
+  "23": {
+   "c": [
+    9,
+    15,
+    16,
+    19
+   ],
+   "a": [
+    5,
+    10,
+    11
+   ]
+  },
+  "24": {
+   "c": [
+    9,
+    15
+   ],
+   "a": [
+    5,
+    11
+   ]
+  },
+  "25": {
+   "c": [
+    9,
+    15
+   ],
+   "a": [
+    5,
+    11
+   ]
+  },
+  "26": {
+   "c": [
+    9,
+    12,
+    19,
+    20
+   ],
+   "a": [
+    5,
+    11
+   ]
+  },
+  "27": {
+   "c": [
+    9,
+    13,
+    15,
+    17,
+    19
+   ],
+   "a": [
+    5,
+    11,
+    14
+   ]
+  },
+  "28": {
+   "c": [],
+   "a": [
+    4,
+    10
+   ]
+  },
+  "29": {
+   "c": [
+    22
+   ],
+   "a": [
+    8,
+    16,
+    19
+   ]
+  },
+  "30": {
+   "c": [
+    22,
+    23,
+    26,
+    27
+   ],
+   "a": [
+    7,
+    13,
+    15,
+    16,
+    19,
+    21
+   ]
+  },
+  "31": {
+   "c": [
+    24,
+    25
+   ],
+   "a": [
+    13,
+    15
+   ]
+  },
+  "32": {
+   "c": [
+    24,
+    26,
+    27
+   ],
+   "a": [
+    13,
+    15,
+    19
+   ]
+  },
+  "33": {
+   "c": [
+    23
+   ],
+   "a": [
+    13,
+    16,
+    19
+   ]
+  },
+  "34": {
+   "c": [
+    23,
+    25,
+    27
+   ],
+   "a": [
+    13,
+    16,
+    19
+   ]
+  },
+  "35": {
+   "c": [
+    18
+   ],
+   "a": []
+  },
+  "36": {
+   "c": [
+    8
+   ],
+   "a": [
+    4
+   ]
+  },
+  "37": {
+   "c": [
+    29,
+    30,
+    32
+   ],
+   "a": [
+    22,
+    23,
+    25,
+    27
+   ]
+  },
+  "101": {
+   "c": [
+    3
+   ],
+   "a": []
+  },
+  "102": {
+   "c": [
+    4
+   ],
+   "a": []
+  },
+  "103": {
+   "c": [
+    25,
+    27
+   ],
+   "a": []
+  },
+  "104": {
+   "c": [
+    25,
+    27
+   ],
+   "a": []
+  },
+  "105": {
+   "c": [
+    23,
+    27
+   ],
+   "a": []
+  },
+  "106": {
+   "c": [
+    12,
+    23,
+    25
+   ],
+   "a": []
+  },
+  "107": {
+   "c": [
+    16,
+    26
+   ],
+   "a": []
+  },
+  "108": {
+   "c": [
+    8,
+    9
+   ],
+   "a": []
+  },
+  "109": {
+   "c": [
+    25,
+    27
+   ],
+   "a": [
+    10,
+    17
+   ]
+  },
+  "110": {
+   "c": [
+    25,
+    27
+   ],
+   "a": []
+  },
+  "111": {
+   "c": [
+    26
+   ],
+   "a": []
+  },
+  "112": {
+   "c": [],
+   "a": [
+    2,
+    5,
+    8,
+    12
+   ]
+  },
+  "113": {
+   "c": [
+    18
+   ],
+   "a": []
+  }
+ },
+ "reglasEspeciales": {
+  "37": "Para rendir Proyecto Final se requieren aprobadas todas las asignaturas obligatorias previas del plan (Ord. 1850).",
+  "101": "Res. CD 326/2023, Plan 2023, vigencia 2024-2027. La resolución la ubica en 2.º nivel con dictado anual.",
+  "102": "Res. CD 325/2023, Plan 2023, vigencia 2024-2027. La resolución la ubica en 2.º nivel con dictado anual.",
+  "103": "Res. CD 152/2023, Plan 95 A, vigencia hasta 2026. Los horarios FRH 2026 la ofrecen como comisión compartida; confirmá su reconocimiento para el Plan 2023.",
+  "104": "Res. CD 135/2021, vigencia original 2022-2025. Se dicta en 2026 como comisión compartida del Plan 95; verificá la renovación y su reconocimiento para el Plan 2023.",
+  "105": "Res. CD 135/2021, vigencia original 2022-2025. Para rendir, el programa solo menciona Medidas Electrónicas I; la app conserva el criterio más exigente usado para cursar.",
+  "106": "Res. CD 135/2021, vigencia original 2022-2025. No figura en los horarios FRH 2026. Para rendir, el programa no vuelve a exigir Probabilidad y Estadística; la app conserva el criterio más exigente.",
+  "107": "Res. CD 135/2021, vigencia original 2022-2025. Para rendir, el programa solo menciona Sistemas de Comunicaciones; la app conserva el criterio más exigente.",
+  "108": "Res. CD 135/2021, vigencia original 2022-2025. Se dicta en 2026 como comisión compartida del Plan 95; verificá la renovación.",
+  "109": "Res. CD 135/2021 para Ingeniería Electrónica, vigencia original 2022-2025. No figura en los horarios 2026. Para rendir, el programa difiere de los requisitos para cursar; la app conserva el criterio más exigente.",
+  "110": "Res. CD 135/2021, vigencia original 2022-2025. Se dicta en 2026 como comisión compartida del Plan 95; verificá la renovación.",
+  "111": "Res. CD 286/2025, Plan 95 A, vigencia 2025-2028. Se dicta en 2026 como comisión compartida; confirmá su reconocimiento para el Plan 2023.",
+  "112": "Res. CD 246/2024, Plan 95 A y 2023, vigencia 2024-2027. La tabla repite las cuatro asignaturas bajo requisitos para cursar y rendir; se cargaron como aprobadas para evitar habilitaciones prematuras.",
+  "113": "La web oficial de Electrónica y los horarios FRH 2026 la ofrecen para la carrera. El programa disponible es la Res. CD 039/2024 de Ingeniería Industrial: se vinculó su requisito «Legislación» con la Nº 18. Confirmá esta equivalencia con el Departamento.",
+  "pps": "La Práctica Profesional Supervisada (200 hs reloj) exige, para iniciar y acreditar, cursadas Técnicas Digitales III, Medidas Electrónicas II y Electrónica Aplicada III, y aprobadas Técnicas Digitales II, Medidas Electrónicas I, Máquinas e Instalaciones Eléctricas y Electrónica Aplicada II (Res. CD FRH 324/2023).",
+  "electivas": "Se deben cubrir 8 hs cátedra semanales anualizadas de electivas (192 hs reloj); una electiva cuatrimestral computa la mitad de sus horas semanales."
+ }
+}
