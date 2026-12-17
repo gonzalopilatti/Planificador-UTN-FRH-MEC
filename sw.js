@@ -2,9 +2,10 @@
    Guarda la app en el dispositivo para que abra sin internet.
    VERSION la reescribe construir_app.py en cada compilación: al cambiar, el
    navegador descarta la caché vieja y todos reciben la versión nueva. */
-const VERSION = "2026.20261216.1f7e89f5";
+const VERSION = "2026.20261217.82871eae";
 const CACHE = "planificador-" + VERSION;
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const DIRECCIONES_APP = ["./", "./index.html"].map(p => new URL(p, location).pathname);
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -27,7 +28,14 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req)
-        .then(r => { caches.open(CACHE).then(c => c.put("./index.html", r.clone())); return r; })
+        .then(r => {
+          // La copia se saca antes de devolver la página: después ya está usada y no se puede copiar.
+          // Y solo si es la app y llegó bien: ni una página de error ni otro archivo del sitio.
+          if (r.ok && DIRECCIONES_APP.includes(new URL(req.url).pathname)) {
+            const copia = r.clone(); caches.open(CACHE).then(c => c.put("./index.html", copia));
+          }
+          return r;
+        })
         .catch(() => caches.match("./index.html").then(r => r || caches.match("./")))
     );
     return;

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Planificador Académico V2 · UTN Haedo</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#00455C">
@@ -542,6 +542,429 @@ svg.atenuado .gnode.hl,svg.atenuado .gedge.hl{opacity:1}
 footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line-height:1.7}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--marca);color:#fff;font-weight:600;font-size:13.5px;padding:10px 18px;border-radius:9px;box-shadow:0 4px 20px rgba(0,0,0,.3);opacity:0;transition:.3s;z-index:200;pointer-events:none}
 .toast.ver{opacity:1}
+/* ================= TELÉFONO =================
+   Todo lo que sigue vale solo hasta 860 px de ancho. Va al final a propósito: entre dos
+   reglas del mismo peso gana la última, así que pisa a las de arriba sin tocarlas. */
+.solo-movil{display:none}
+.req-a{display:contents}
+@media(max-width:860px){
+  :root{--barra:56px;--seg-arriba:env(safe-area-inset-top,0px);--seg-abajo:env(safe-area-inset-bottom,0px)}
+  html{scroll-padding-bottom:calc(var(--barra) + var(--seg-abajo) + 12px)}  /* que la barra no tape lo enfocado */
+  .solo-movil{display:inline}
+  .solo-ancho{display:none}
+  body{padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+  :focus-visible{outline:3px solid var(--link);outline-offset:2px}
+  /* Con letra de menos de 16 px, el iPhone agranda la página sola al tocar un campo. */
+  input,select,textarea{font-size:16px!important}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--acento)}
+  main{padding:14px 14px 20px}
+  footer{margin-top:20px;padding:0 16px calc(var(--barra) + var(--seg-abajo) + var(--flotante,0px) + 16px)}
+  .layout-grilla>*{min-width:0}
+
+  /* Cabecera: una línea con la carrera, que se va al bajar. Queda azul porque en un iPhone
+     con la app instalada el reloj se dibuja en blanco encima de la página; header::before
+     mantiene esa franja azul aunque la cabecera ya no se vea. */
+  header{position:static;background:var(--marca);box-shadow:none;padding-top:var(--seg-arriba)}
+  header::before{content:"";position:fixed;z-index:70;top:0;left:0;right:0;height:var(--seg-arriba);background:var(--marca)}
+  .head-int{height:44px;padding:0 16px;flex-wrap:nowrap}
+  .head-tit h1{font-size:15px;font-weight:700;color:#fff}
+  .logo-marca,.head-acc,#subCarrera,header .franja{display:none}
+
+  /* Barra inferior: son las mismas pestañas, cambiadas de lugar. */
+  nav{position:fixed;z-index:60;left:0;right:0;bottom:0;background:var(--blanco);border-top:1px solid var(--borde);
+    padding:0 env(safe-area-inset-right,0px) var(--seg-abajo) env(safe-area-inset-left,0px)}
+  .nav-int{padding:0;overflow:visible;reading-flow:flex-visual}  /* teclado y lector siguen el orden que se ve, donde el navegador lo permite */
+  nav .nav-int button{flex:1 1 0;min-width:0;height:var(--barra);display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:3px;position:relative;padding:0;font-size:11px;color:var(--muted);
+    border:none;border-top:3px solid transparent}
+  nav .nav-int button.activa{color:var(--petrol);border-top-color:var(--ambar)}
+  nav .nav-int button:focus-visible{outline-offset:-3px}
+  .nav-int svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .nav-int .badge{position:absolute;top:2px;left:calc(50% + 5px);margin:0;min-width:17px;height:17px;padding:0 4px;font-size:10.5px}
+  .nav-int .badge[hidden]{display:none}
+  nav .nav-int [data-vista=mapa],nav .nav-int [data-vista=simulador],nav .nav-int [data-vista=avance]{display:none}
+  .nav-int [data-vista=grilla]{order:1}.nav-int [data-vista=agenda]{order:2}
+  .nav-int [data-vista=materias]{order:3}#btnMas{order:4}
+
+  /* Ventanas: hoja que sube desde abajo, con el título y la cruz siempre arriba y la acción
+     principal siempre abajo. Lo que se desplaza es la hoja, no la página de atrás. */
+  html:has(#velo.abierto){overflow:hidden}
+  .velo{align-items:flex-end;padding:0;overflow:hidden}
+  .modal{max-height:calc(100% - 12px - var(--seg-arriba));overflow-y:auto;overscroll-behavior:contain;
+    border-radius:16px 16px 0 0;padding:0 16px;scroll-padding:64px 0 calc(84px + var(--seg-abajo))}
+  /* El aire de abajo es un elemento y no padding: con padding, lo fijo se frena antes del borde
+     y se ve pasar el contenido por debajo. */
+  .modal::after{content:"";display:block;height:calc(16px + var(--seg-abajo))}
+  .modal>div:empty{display:none}  /* lugar de los resultados, todavía sin resultados */
+  .modal>h3{position:sticky;top:0;z-index:3;min-height:56px;margin:0 -16px;padding:16px 16px 8px;background:var(--blanco);font-size:17px;line-height:1.3}
+  .modal>.cerrar{position:sticky;top:6px;z-index:4;width:44px;height:44px;margin:6px -6px 0 10px;font-size:16px}
+  .modal>.pie-modal{position:sticky;bottom:0;z-index:2;margin-left:-16px;margin-right:-16px;
+    padding:9px 16px calc(9px + var(--seg-abajo));background:var(--blanco);border-top:1px solid var(--borde)}
+  .modal>.pie-modal:last-child{margin-bottom:calc(-16px - var(--seg-abajo))}
+  .pie-modal .btn.primario{flex:1 1 auto}
+  /* El mensaje de error se queda arriba del botón: con Guardar fijo, podría estar fuera de la vista. */
+  .modal>.aviso[id$=Error]{position:sticky;bottom:calc(64px + var(--seg-abajo));z-index:2}
+  .modal .btn,.modal .btn-mini,.modal .inp-form,.modal .nota-input,.bloque-row select,.bloque-row input,.item-row input[type=text]{min-height:44px}
+  .modal .btn{font-size:14.5px;padding:8px 14px}
+  .modal .btn-mini{font-size:13px;padding:8px 14px}
+  .modal .inp-form[type=date],.modal .inp-form[type=time],.bloque-row input[type=time]{-webkit-appearance:none;appearance:none}
+  .modal label:has(>input[type=checkbox]),.modal label:has(>input[type=radio]){display:inline-flex;align-items:center;gap:8px;min-height:44px}
+  .modal .sim-op{align-items:center}.modal .sim-op input{margin-top:0}
+  /* Tildes sin texto al lado: el cuadrito se dibuja de 22 px pero responde en 44. */
+  .item-row input[type=checkbox],.modal .opMat{-webkit-appearance:none;appearance:none;width:44px;height:44px;margin:0 -8px 0 -11px;display:grid;place-items:center}
+  .item-row input[type=checkbox]::before,.modal .opMat::before{content:"";width:22px;height:22px;border:2px solid var(--gris);border-radius:5px;
+    font-size:15px;font-weight:800;line-height:18px;text-align:center}
+  .item-row input[type=checkbox]:checked::before,.modal .opMat:checked::before{content:"✓";background:var(--acento);border-color:var(--acento);color:var(--blanco)}
+  .estados-btns .pill{min-height:44px;font-size:13.5px;padding:0 14px}
+  .modal .quita-b{width:44px;height:44px;flex:none}
+  .color-op{width:44px;height:44px;margin:0 -3px;flex:none}
+  .modal summary{padding:12px 0}
+  .req-a{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+  .lista-req .pill{display:inline-block;white-space:normal}.req-a small{white-space:nowrap}
+  #cfLocal{flex:1 1 auto}#syncSalir,#syncOlvide{flex:1 1 100%}
+  .modal .sin-tope{max-height:none!important}  /* la altura está escrita en el elemento: sin !important no cede */
+  .bloque-row select{flex:1 1 100%}.bloque-row input{flex:1 1 0;min-width:0}
+  /* Tabla de notas: el estado de cada parcial pasa a su propio renglón. Al costado quedaba cortado. */
+  .tabla-intentos,.tabla-intentos thead,.tabla-intentos tbody{display:block}
+  .tabla-intentos tr{display:grid;grid-template-columns:minmax(74px,1fr) repeat(3,minmax(0,1fr));gap:0 6px;align-items:center}
+  .tabla-intentos thead th:last-child{display:none}
+  .tabla-intentos tbody tr{padding:8px 0;border-top:1px solid var(--linea)}
+  .tabla-intentos tbody th{padding:0}
+  .tabla-intentos td{padding:0;border-top:none}
+  .tabla-intentos input.ic{width:100%;padding:6px 2px}
+  .tabla-intentos td.ic-est{grid-column:1/-1;padding:5px 0 0;white-space:normal}
+  .tabla-intentos .ic-f{font-size:11px}
+
+  /* Hoja «Más» */
+  .hoja-mas{margin:0 -16px}
+  .hoja-mas>b{display:block;padding:10px 16px 2px;font-size:12px;color:var(--muted)}
+  .hoja-mas button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;
+    padding:6px 16px;border:none;background:none;color:var(--petrol);font-size:15px;font-weight:600;text-align:left}
+  .hoja-mas button span{color:var(--muted);font-size:13px}
+  .hoja-mas button[aria-current]{background:var(--hover);font-weight:800}
+  .hoja-mas button:focus-visible{outline-offset:-3px}
+  .hoja-mas [data-mas=btnReiniciar]{margin-top:8px;border-top:1px solid var(--borde);color:#c00020}
+  html[data-tema=oscuro] .hoja-mas [data-mas=btnReiniciar]{color:#ff97a8}
+  .hoja-version{padding-top:8px;color:var(--muted);font-size:11.5px}
+
+  /* Horario. Los dos modos muestran u ocultan las mismas dos columnas de siempre. */
+  #vista-grilla:not([hidden]){display:flex;flex-direction:column}
+  #vista-grilla>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}  /* lo sigue leyendo un lector de pantalla */
+  #vista-grilla .seg button{flex:1 1 auto;min-width:44px;min-height:44px;padding:0 8px;color:var(--muted)}
+  #vista-grilla .seg button.activa{color:#fff}
+  #vista-grilla .btn-mini{min-height:44px;padding:0 13px;font-size:12.5px}
+  .barra-horario{display:flex;gap:8px;margin-bottom:8px}
+  .barra-horario .seg{flex:1}
+  .btn-puntos{width:46px;min-height:44px;padding:0;display:grid;place-items:center}
+  .btn-puntos svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7}
+  .acciones-grilla{display:contents!important}  /* sus hijos se ordenan junto con los demás; el display está escrito en el elemento */
+  #btnOptimizar{order:1;min-height:46px;margin-bottom:10px;justify-content:center}
+  #avisoGrilla{order:2}
+  .layout-grilla{order:3;grid-template-columns:minmax(0,1fr);gap:12px}
+  #btnExterna{order:4;min-height:46px;margin-top:14px;justify-content:center}
+  #horariosInfo{order:5;margin-top:10px}
+  #btnActualizarHorarios,.panel-semana .cab h3,#btnPng,#btnIcs,.periodo-grilla>span{display:none}  /* van en el menú ⋯ */
+  #vista-grilla[data-modo=semana]:not([data-vacia]) #btnOptimizar,#vista-grilla[data-modo=semana] #btnExterna,
+  #vista-grilla[data-modo=semana] .layout-grilla>:first-child,
+  #vista-grilla[data-modo=elegir] .panel-semana,#vista-grilla[data-modo=elegir] .ok-choques{display:none}
+  #vista-grilla[data-modo=elegir] .layout-grilla>:last-child{order:-1}
+  #vista-grilla[data-modo=elegir] .layout-grilla>:last-child:not(:has(.item)){display:none}
+  #vista-grilla[data-modo=elegir] .res-choques{margin-top:0}
+  .panel-semana{display:flex;flex-direction:column;margin:0 -14px;border:none;border-radius:0;background:none;box-shadow:none}
+  .panel-semana .cab{order:9;border:none;padding:10px 14px 0}
+  .periodo-grilla{border:none;padding:0 14px 8px}
+  .periodo-grilla .seg{flex:1 1 auto}
+  #segForma,#segDias{display:flex}
+  #segDias{gap:4px;padding:0 14px 8px}
+  #segDias button{flex:1;min-width:44px;min-height:44px;border:1px solid var(--borde);border-radius:9px;background:var(--blanco);color:var(--muted);font-size:13px;font-weight:700}
+  #segDias button.activa{background:var(--marca);border-color:var(--marca);color:#fff}
+  #vista-grilla[data-forma=semana] #segDias,#notaPeriodo[hidden]{display:none}
+  #notaPeriodo{display:block;padding:0 14px 8px;color:var(--muted);font-size:12px}
+  .grilla-scroll{overflow:visible;background:var(--blanco);border:solid var(--borde);border-width:1px 0}
+  .grilla{min-width:0;grid-template-columns:26px repeat(6,minmax(0,1fr))}
+  .g-col-cab{z-index:6;top:var(--seg-arriba);padding:4px 0;font-size:11px;background:var(--blanco);color:var(--petrol);border-bottom:1px solid var(--borde)}
+  .g-horas{position:relative}
+  .g-horas span{position:absolute;right:4px;transform:translateY(-50%);font-size:9.5px;font-weight:700;color:var(--muted)}
+  .g-horas span:first-child{transform:none}
+  .g-dia{position:relative;border-left:1px solid var(--linea);background-image:linear-gradient(var(--linea) 1px,transparent 1px);background-size:100% var(--hora)}
+  /* En columna y con salto: la hora que no entra debajo del nombre salta a una segunda columna, que queda afuera. */
+  .g-dia .bloque,.g-dia .bloque-ocupado{left:1px;right:1px;display:flex;flex-flow:column wrap;align-content:flex-start;column-gap:9px;padding:2px 2px 0 4px;
+    border-radius:5px;box-shadow:none;font-family:inherit;font-size:var(--letra);font-weight:700;line-height:1.15;text-align:left}
+  .g-dia .bloque{border:none}
+  .g-dia .bloque-ocupado{z-index:1;opacity:1;pointer-events:auto;color:var(--muted)}
+  .g-dia .bloque span,.g-dia .bloque-ocupado span,.g-dia small{width:100%;overflow:hidden}
+  .g-dia small{font-size:.9em}
+  .g-dia .choque{outline-width:2.5px}
+  .g-dia button:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
+  .lista-dia .vacio{margin:12px 14px}
+  .ev-dia{display:grid;grid-template-columns:44px 4px minmax(0,1fr);gap:11px;width:100%;min-height:56px;padding:11px 14px;border:none;
+    border-top:1px solid var(--linea);background:none;color:var(--muted);font-size:13px;line-height:1.35;text-align:left}
+  .ev-dia:first-child{border-top:none}
+  .ev-dia i{border-radius:9px}
+  .ev-dia b{display:block;color:var(--petrol);font-size:14.5px;line-height:1.25}
+  .ev-dia .hora b{font-size:14px;font-weight:800}
+  .ev-dia em,.det-bloque em{display:block;font-style:normal;font-weight:700;color:var(--rojo)}
+  .hueco-dia{padding:6px 14px 6px 73px;border-top:1px solid var(--linea);color:var(--muted);font-size:12px;font-weight:600}
+  .det-bloque{margin:14px 0 0;padding-left:13px;border-left:5px solid;color:var(--muted);font-size:14px;line-height:1.5}
+  .det-bloque>b{display:block;color:var(--petrol);font-size:16px;line-height:1.3}
+  .det-bloque .botones{display:flex;gap:8px;margin-top:8px}
+  .det-bloque .btn{flex:1}
+  .lista-cursables{display:flex;flex-direction:column;max-height:none}
+  .lista-cursables>.aviso{order:1}
+  .mat-item .nom{font-size:14px}
+  .com-op{min-height:48px;align-items:center;gap:11px;font-size:13px}
+  .com-op input{margin-top:0}
+  .ext-item button{order:2}
+  .ocupado-item{grid-template-columns:12px minmax(0,1fr)}
+  .ocupado-item>span{grid-column:2;order:2;display:flex;align-items:center;gap:8px}
+  .ocupado-item .oc-det{grid-column:2}
+
+  /* Hoy, Agenda y Materias: sin sombras, la separación la da el borde. */
+  html,html[data-tema]{--sombra:none}
+  main .btn,main .btn-mini{min-height:44px}
+  main .btn-mini{padding:0 13px;font-size:13px;color:var(--petrol)}
+  main:has(#vista-hoy[hidden]) #bannerInsc{display:none}  /* el aviso de inscripción va solo en Hoy */
+  .banner{position:relative;display:block;padding:10px 14px 4px;margin-bottom:12px}
+  .banner b{display:block;padding-right:40px}
+  .banner>button{position:absolute;top:0;right:0;width:44px;height:44px;background:none!important}
+  .banner summary{min-height:44px;padding:12px 0;cursor:pointer;font-size:13.5px}
+  .banner details p{padding-bottom:10px;font-size:13.5px}
+
+  /* Hoy: una sola columna, en orden de urgencia. */
+  .hoy-cab{margin-bottom:10px}
+  .hoy-cab h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .hoy-cab .fecha{font-size:17px;font-weight:800;color:var(--petrol)}
+  .hoy-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .hoy-col{display:contents}
+  .hoy-grid .hoy-col>:empty{display:none}
+  #hoySemana{order:1}#hoyDespues{order:2}#hoyPendientes{order:3}#hoyPendientes:not(:empty){display:grid;gap:12px}#hoyVentanas{order:4}
+  .hoy-ahora{border:solid var(--borde);border-width:1px 1px 1px 6px}
+  .hoy-seccion{padding:12px 14px 6px}
+  .hoy-seccion h3{margin-bottom:4px}
+  .hoy-seccion>p{padding:4px 0 8px;font-size:13.5px!important}
+  .hoy-seccion>:last-child{border-bottom:none}
+  .hoy-evento,.hoy-ventana,.hoy-pendiente,.hoy-bloque,.riesgo-fila{font-size:14px}
+  .hoy-bloque{grid-template-columns:44px 12px minmax(0,1fr)}
+  .hoy-bloque small,.hoy-hueco,.hoy-evento .meta,.hoy-ventana .meta,.hoy-pendiente .meta,.riesgo-fila .det,.hoy-ahora .meta{font-size:12.5px}
+  .hoy-hueco{margin-left:72px}
+  .hoy-evento{position:relative;padding:11px 22px 11px 0}
+  .hoy-evento::after{content:"›";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--gris)}
+  .hoy-pendiente .acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:4px}
+  .hoy-pendiente input{width:100%;min-height:44px;padding:0 12px}
+  #hoyMasPend{display:block;width:100%;margin:8px 0}
+  .riesgo-fila{position:relative;align-items:center;min-height:48px}
+  .riesgo-fila .nom::after{content:"";position:absolute;inset:0}  /* responde toda la fila, no solo el nombre */
+
+  /* Agenda: arriba una sola fila (filtro, calendario, ayuda) y enseguida los exámenes.
+     Las cajas intermedias se «disuelven» para poder poner sus hijos en la misma cuadrícula. */
+  #vista-agenda:not([hidden]){display:grid;grid-template-columns:1fr 1fr 44px;gap:0 8px}
+  #vista-agenda>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #filtroAgenda,.layout-agenda,.cal-panel,.caja-examen{display:contents}
+  .filtro-tog,.cal-toggle{display:flex;align-items:center;justify-content:space-between;min-width:0;min-height:44px;margin-bottom:12px;padding:0 12px;
+    border:1px solid var(--borde);border-radius:8px;background:var(--blanco);color:var(--petrol);font-size:13.5px;font-weight:700}
+  .filtro-tog::after,.cal-toggle::after{content:"▾";color:var(--gris)}
+  .filtro-tog[aria-expanded=true]::after,.cal-toggle[aria-expanded=true]::after{content:"▴"}
+  .filtro-tog.activo{background:var(--marca);border-color:var(--marca);color:#fff}
+  .filtro-tog.activo::after{color:inherit}
+  .filtro-tog{grid-area:1/1}
+  .cal-toggle{grid-area:1/2/auto/3}
+  .btn-ayuda{grid-area:1/3;min-height:44px;margin-bottom:12px;padding:0;font-size:16px}
+  .txt-ayuda,.filtro-ag,.filtro-estado,#calCuerpo,.layout-agenda>:first-child{grid-column:1/-1;min-width:0}
+  .txt-ayuda{grid-row:2}.filtro-ag{grid-row:3}.filtro-estado{grid-row:4}#calCuerpo{grid-row:5}.layout-agenda>:first-child{grid-row:6}
+  .txt-ayuda:not(.abierta),#filtroAgenda:not(.abierto) .filtro-ag{display:none}
+  .sin-examenes .txt-ayuda{display:block}  /* con la agenda vacía es cuando la explicación sirve */
+  .sin-examenes .btn-ayuda{display:none}
+  .sin-examenes .cal-toggle{grid-column-end:-1}
+  .sin-filtro .cal-toggle{grid-column-start:1}
+  .filtro-ag button{min-height:44px;padding:0 14px;font-size:13.5px}
+  .filtro-estado{display:flex;align-items:center;gap:6px;margin:-8px 0 6px;font-size:13.5px}
+  .filtro-estado button{min-height:44px;font-size:13.5px}
+  /* De borde a borde, como la semana: es la forma de que cada día mida 44 px también en 320. */
+  #calCuerpo{margin:0 -14px 14px;padding:8px 0;border:solid var(--borde);border-width:1px 0;background:var(--blanco)}
+  .cal-nav,.cal-leyenda,.cal-det{margin-left:14px;margin-right:14px}
+  .cal-nav .btn-mini{min-width:44px}
+  .cal-dia{aspect-ratio:auto;min-height:44px;font-size:14px}
+  .cal-leyenda{font-size:12px}
+  .cal-det{font-size:13.5px}
+  .cal-det b{font-size:14px}
+  .burbujas{gap:10px}
+  .burbuja .mat{font-size:15px}
+  .burbuja .meta,.burbuja .nota-b,.burbuja .chip{font-size:12.5px}
+  .burbuja .cuenta small{font-size:11.5px}
+  .burbuja .acc{gap:0;margin:0 -10px -8px}
+  .burbuja .acc .btn-mini{padding:0 10px;border:none;background:none;color:var(--link)}
+  .burbuja .acc [data-del-ex]{margin-left:auto;color:var(--muted)}  /* lejos de «editar», para no borrar sin querer */
+  .ck-cab,.ck-it{min-height:44px}
+  .ck-txt,.ck-flecha{font-size:12.5px}
+  .ck-it{align-items:center;gap:11px;font-size:14px}
+  .ck-it input{margin-top:0}
+  #examenesPasados{display:flex;flex-direction:column;reading-flow:flex-visual}
+  .ag-pas{order:1}
+  .ag-pas:not(.abierta) .burbujas{display:none}
+  .ag-pas h3{margin:12px 0 4px!important}
+  .ag-tog{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:none;background:none;color:inherit;font-size:inherit;font-weight:inherit}
+  .ag-tog::after{content:"▾";color:var(--gris)}
+  .ag-tog[aria-expanded=true]::after{content:"▴"}
+  /* Flota sobre la barra, donde llega el pulgar. El aro del color del fondo la separa de las tarjetas. */
+  #btnExamen{position:fixed;z-index:40;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--barra) + var(--seg-abajo) + 12px);
+    min-height:48px;padding:0 18px;border-radius:99px;font-size:14.5px;box-shadow:0 0 0 3px var(--fondo)}
+  html:has(#vista-agenda:not([hidden])){--flotante:60px;scroll-padding-bottom:calc(var(--barra) + var(--seg-abajo) + 72px)}
+
+  /* Materias */
+  #vista-materias .filtros{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:4px}
+  .filtros input[type=search]{min-width:0;min-height:44px;background:var(--blanco);color:var(--texto)}
+  #segFiltro,#btnAutogestion{grid-column:1/-1}
+  #segFiltro{display:flex}
+  #segFiltro button{flex:1 1 auto;min-height:44px;padding:0 6px;font-size:13px;line-height:1.15;color:var(--muted)}
+  #segFiltro button.activa{color:#fff}
+  #btnAutogestion{min-height:46px;justify-content:center}
+  #vista-materias:not([data-vacia]) #btnAutogestion,#vista-materias[data-vacia] #btnMenuMaterias{display:none}
+  #vista-materias[data-vacia] #buscador{grid-column:1/-1}
+  .nivel-cab{flex-wrap:wrap;gap:0 10px;min-height:44px;margin:12px 0 8px}
+  .nivel-cab small{margin-right:auto;font-size:12.5px}
+  .nivel-cab .barra{order:1;flex:1 1 100%;height:4px}
+  .nivel-cab .btn-mini{padding:0;border:none;background:none;color:var(--link)}
+  .grid-mat{grid-template-columns:minmax(0,1fr);gap:7px}
+  .card{padding:10px 12px;gap:6px}
+  .card:hover{border-color:var(--borde);transform:none}  /* al tocar, el «hover» queda pegado */
+  .card:active{background:var(--hover)}
+  .card .nom{font-size:14.5px}
+  .card .orden{font-size:12px}
+
+  /* Simulador: un año por vez. El selector queda arriba al bajar y el resultado, apoyado en la barra. */
+  #vista-simulador:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;reading-flow:flex-visual}
+  #vista-simulador>*{flex:1 1 100%;min-width:0}
+  #vista-simulador>h2{flex:1 1 0;margin:0}
+  #vista-simulador>.btn-ayuda{flex:0 0 44px;margin:0}
+  #vista-simulador>.txt-ayuda{margin-top:6px;font-size:14px}
+  #vista-simulador>label{min-height:48px;margin:0!important}
+  .sin-plan .txt-ayuda{display:block}
+  .sin-plan .btn-ayuda{display:none}
+  .caja-anio{position:sticky;z-index:10;top:var(--seg-arriba);display:flex;flex-wrap:wrap;gap:6px;margin:0 -14px 6px!important;padding:6px 14px;background:var(--fondo)}
+  #simSel{display:contents}
+  #simSel button,#btnAgregarAnio{flex:1 1 58px;min-height:48px;padding:0 4px;border:1px solid var(--borde);border-radius:9px;background:var(--blanco);color:var(--petrol);text-align:center}
+  #simSel b,#simSel small{display:block;line-height:1.3}
+  #simSel b{font-size:14.5px}
+  #simSel small{font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+  #simSel small.mal{font-weight:700;color:var(--rojo)}
+  #simSel [aria-pressed=true]{background:var(--marca);border-color:var(--marca)}
+  #simSel [aria-pressed=true] :is(b,small){color:#fff}
+  #btnAgregarAnio{flex-grow:0;justify-content:center;border-style:dashed;background:none;color:var(--link);font-size:13.5px}
+  .sim-anios{display:block;order:1}
+  .sim-anio{display:flex;flex-direction:column;reading-flow:flex-visual}
+  .sim-anio:not(.elegido){display:none}
+  .sim-anio .cab{gap:4px 10px;padding:8px 8px 8px 14px}
+  .sim-anio .cab>b{display:none}  /* el año ya está marcado en el selector */
+  .sim-anio .cab>span:not(.sim-tag-excep){flex:1 1 130px;font-size:13px!important;color:var(--muted)!important}
+  .cab>.sim-tag-excep{flex:1 1 100%;order:1;font-size:12.5px;font-weight:600;padding:5px 9px}
+  .sim-excep{font-size:13.5px}
+  .sim-excep small{font-size:12px}
+  .sim-lista{order:1;max-height:none;overflow:visible;padding:8px 10px}
+  .sim-grupo,.sim-vacio-grupo{padding-left:4px;font-size:12.5px;color:var(--muted)}
+  .sim-op{align-items:center;gap:12px;min-height:48px;padding:6px 4px;font-size:14.5px;line-height:1.3}
+  .sim-op+.sim-op{border-top:1px solid var(--linea);border-radius:0}
+  .sim-op.demora{border-radius:6px}
+  .sim-op input{margin-top:0}
+  .sim-op .err,.sim-op .salva{margin-top:2px;font-size:12.5px}
+  .sim-verhor{min-height:48px;border-top:none;border-bottom:1px solid var(--borde);padding:0 14px;font-size:14px}
+  .sim-verhor .estado{font-size:12.5px}
+  .sim-hor{padding:0 0 12px;border-bottom:1px solid var(--borde)}
+  .sim-hor>:not(.grilla){margin-left:14px!important;margin-right:14px}
+  .sim-hor .aclara,.sim-sinhor,.sim-culpa{margin-top:8px!important;font-size:12.5px}
+  .sim-hor .grilla{border-bottom:1px solid var(--linea)}
+  .sim-hor .g-col-cab{position:static}
+  .sim-com{min-height:48px;gap:9px;font-size:13.5px}
+  .sim-com .nom{white-space:normal}
+  .sim-com select{max-width:132px;min-height:44px;padding:0 8px;border-radius:8px}
+  #simRes,#mapaFicha{position:fixed;z-index:40;left:0;right:0;bottom:calc(var(--barra) + var(--seg-abajo));background:var(--blanco);border:solid var(--borde);border-width:1px 0 0}
+  #simRes{margin:0;border-radius:0;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+  .sim-tog{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:6px 14px;border:none;background:none;color:var(--petrol);font-size:14px;font-weight:700;line-height:1.25;text-align:left}
+  .sim-tog::after{content:"▴";font-size:17px;color:var(--muted)}
+  .sim-tog[aria-expanded=true]::after{content:"▾"}
+  .sim-tog .mal{color:var(--rojo)}
+  .sim-det{max-height:40vh;overflow:auto;padding:2px 14px 14px;font-size:14px}
+  #simRes:not(.abierto) .sim-det{display:none}
+  html:has(#vista-simulador:not([hidden])){--flotante:50px;scroll-padding-bottom:calc(var(--barra) + var(--seg-abajo) + 62px)}
+
+  /* Mi avance */
+  #vista-avance>.panel{margin-bottom:12px!important}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-bottom:12px}
+  .tile{padding:11px 12px}
+  .tile b{font-size:23px}
+  .tile>span{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+  .tile span span{font-size:inherit;color:inherit}
+  .avance-excep,#vista-avance .cab small{font-size:13px}
+  .ruta-resumen{padding:12px 14px}
+  .ruta-camino{flex-direction:column;gap:0;counter-reset:paso}
+  .ruta-camino>span{display:none}  /* la flecha: acá el orden lo da el número */
+  .ruta-paso{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:48px;padding:6px 0;border:none;
+    border-top:1px solid var(--linea);border-radius:0;background:none;font-size:14px}
+  .ruta-paso::before{content:counter(paso);counter-increment:paso;font-weight:800;color:var(--muted)}
+  .ruta-paso small{margin:0;font-size:12px;color:var(--muted)}
+  .mesa{position:relative}
+  .mesa .top b{font-size:14.5px}
+  .mesa .top:has([data-abrir]){padding-right:16px}
+  .mesa [data-abrir]::after{content:"›";position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-size:22px;font-weight:400;color:var(--gris)}
+  .mesa:has([data-abrir]) .hab{padding-right:16px}
+  #avanceRiesgo>*{margin-bottom:12px}
+  .riesgo-fila>:last-child{font-size:12.5px}
+  .fila-lista{flex-wrap:wrap;gap:4px 8px;min-height:48px;padding:8px 14px;font-size:14px}
+  .fila-lista .nom{flex:1 1 100%}
+
+  /* Mapa: se arrastra de costado dentro de su cuadro; hacia abajo se mueve la página. */
+  #mapaLeyenda{gap:5px 12px!important}
+  .leyenda-it{margin:0!important}
+  #vista-mapa>.panel{margin:0 -14px;border-width:1px 0;border-radius:0;overscroll-behavior-x:contain}
+  .gnode text{font-size:11.5px}
+  .gnode .gorden{font-size:10px;opacity:.75}
+  .gnode{scroll-margin:8px 14px}
+  #mapaFicha{display:flex;align-items:center;gap:12px;padding:9px calc(14px + env(safe-area-inset-right,0px)) 9px calc(14px + env(safe-area-inset-left,0px));font-size:13px;line-height:1.35;color:var(--muted)}
+  #mapaFicha:empty{display:none}
+  #mapaFicha>span{flex:1;min-width:0}
+  #mapaFicha b{display:block;font-size:15px;color:var(--petrol)}
+  #mapaFicha .btn{flex:none}
+  html:has(#vista-mapa:not([hidden])>#mapaFicha:not(:empty)){--flotante:var(--ficha);scroll-padding-bottom:calc(var(--barra) + var(--seg-abajo) + var(--ficha) + 8px)}
+
+  /* Entrada y elección de carrera: sin marco ni adornos, la pantalla es la tarjeta. */
+  .login-der .rayas{display:none}
+  .login-der,#pantallaCarrera .login-der{padding:0;background:var(--blanco)}
+  .login-card,html[data-tema] .login-card,#pantallaCarrera .login-card.carrera-card{padding:20px 18px 14px;border:none;border-radius:0;box-shadow:none}
+  .login-card .logo-login{margin-bottom:14px}
+  .login-card .logo-login svg{height:30px}
+  .login-card .bajada,.carrera-card .bajada{margin-bottom:14px;line-height:1.45}
+  .login-card .btn-alt,.login-card .btn-login,.btn-continuar{min-height:48px}
+  .separador{margin:12px 0}
+  .campo input{min-height:48px;padding-right:50px}
+  .campo .ojo{right:2px;width:44px;height:44px;padding:0}
+  .login-fila{margin:0 0 8px;gap:0 10px}
+  .login-fila label,.login-fila a{min-height:44px;font-size:14px}
+  .login-fila a{display:flex;align-items:center}
+  .login-pie{margin-top:10px;font-size:12.5px;line-height:1.5}
+  .login-pie button{min-height:44px;padding:0 14px;font-size:14px}
+  .lista-carreras{gap:7px}
+  .carrera-op{min-height:54px;padding:7px 14px}
+  /* Continuar no se va de la vista aunque la lista no entre. Apagado va liso y no transparente: se vería la lista por detrás. */
+  .btn-continuar{position:sticky;z-index:2;bottom:10px;margin-top:12px;box-shadow:0 10px 0 10px var(--blanco)}
+  #carContinuar:disabled{opacity:1;background:var(--track);color:var(--muted)}
+
+  .toast{bottom:calc(var(--barra) + var(--seg-abajo) + var(--flotante,0px) + 12px + var(--teclado,0px));width:max-content;max-width:calc(100vw - 32px);text-align:center}
+  /* Con el teclado abierto la ventana ocupa solo lo que queda a la vista (ver TECLADO en el código). */
+  .con-teclado .velo,.con-teclado #pantallaLogin{top:var(--vv-tope);bottom:auto;height:var(--vv-alto)}
+  #pantallaLogin,#pantallaCarrera{border-top:var(--seg-arriba) solid var(--marca);padding-bottom:var(--seg-abajo)}
+}
+/* Teléfono acostado: lo que falta es alto. */
+@media(max-width:860px) and (max-height:480px){
+  :root{--barra:46px}
+  .head-int{height:36px}
+  nav .nav-int button{flex-direction:row;gap:7px;font-size:12px}
+  .nav-int .badge{position:static;margin-left:-2px}
+  .caja-anio{position:static}
+  #vista-simulador>h2{flex:0 1 auto}
+  #vista-simulador>label{flex:1 1 0}
+  /* Con el teclado quedan unos 170 px: el título se va al bajar para dejarle lugar al campo. */
+  .con-teclado .modal{max-height:100%;scroll-padding-top:8px}
+  .con-teclado .modal>h3{position:static;min-height:0;padding-top:10px}
+}
 @media print{header,nav,.filtros,.head-acc{display:none}}
 </style>
 <script>
@@ -572,14 +995,15 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
     </div>
   </div>
   <div class="franja"><i></i><i></i><i></i><i></i><i></i></div>
-  <nav><div class="nav-int">
-    <button data-vista="hoy" class="activa">Hoy</button>
-    <button data-vista="materias">Materias</button>
-    <button data-vista="grilla">Armar horario</button>
-    <button data-vista="agenda">Agenda<span id="badgeAgenda" class="badge" hidden></span></button>
+  <nav aria-label="Secciones"><div class="nav-int">
+    <button data-vista="hoy" class="activa"><svg class="solo-movil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Hoy</button>
+    <button data-vista="materias"><svg class="solo-movil" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19v-3"/></svg>Materias</button>
+    <button data-vista="grilla"><svg class="solo-movil" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.2 9.5v10M14.8 9.5v10"/></svg><span class="solo-ancho">Armar horario</span><span class="solo-movil">Horario</span></button>
+    <button data-vista="agenda"><svg class="solo-movil" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15l2 2 4-4"/></svg>Agenda<span id="badgeAgenda" class="badge" hidden></span></button>
     <button data-vista="mapa">Mapa de correlativas</button>
     <button data-vista="simulador">Simulador de carrera</button>
     <button data-vista="avance">Mi avance</button>
+    <button id="btnMas" class="solo-movil" aria-haspopup="dialog"><svg class="solo-movil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg>Más</button>
   </div></nav>
 </header>
 <main>
@@ -594,6 +1018,7 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
   <div id="vista-materias" hidden>
     <div class="filtros">
       <input type="search" id="buscador" placeholder="Buscar materia…" maxlength="60">
+      <button class="btn btn-puntos solo-movil" id="btnMenuMaterias" aria-label="Más acciones de Materias" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></button>
       <div class="seg" id="segFiltro">
         <button data-f="todas" class="activa">Todas</button>
         <button data-f="cursables">Puedo cursar</button>
@@ -605,9 +1030,13 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
     <div id="contMaterias"></div>
   </div>
 
-  <div id="vista-grilla" hidden>
+  <div id="vista-grilla" data-modo="semana" data-forma="semana" hidden>
     <h2>Armar horario semanal</h2>
-    <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <div class="solo-movil barra-horario">
+      <div class="seg" id="segModo"><button data-modo="semana">Mi semana</button><button data-modo="elegir">Elegir materias</button></div>
+      <button class="btn btn-puntos" id="btnMenuHorario" aria-label="Más acciones del horario" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></button>
+    </div>
+    <div class="acciones-grilla" style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <button class="btn primario" id="btnOptimizar">✨ Armar horario automáticamente</button>
       <button class="btn" id="btnExterna">➕ Agregar materia de otra regional</button>
       <button class="btn" id="btnActualizarHorarios">🔄 Actualizar horarios</button>
@@ -630,17 +1059,19 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
         </div>
       </div>
       <div>
-        <div class="panel">
+        <div class="panel panel-semana">
           <div class="cab">
             <h3>Semana tipo</h3>
             <span id="cargaSemanal" style="font-size:12.5px;font-weight:700;color:var(--gris)"></span>
             <button class="btn" id="btnPng">🖼 Imagen</button>
             <button class="btn" id="btnIcs">📅 Calendario (.ics)</button>
           </div>
-          <div class="periodo-grilla"><span>Ver</span><div class="seg" id="segPeriodo">
-            <button data-p="auto" class="activa">En curso</button><button data-p="1">1.º cuat.</button>
-            <button data-p="2">2.º cuat.</button><button data-p="todo">Todo</button>
+          <div class="periodo-grilla"><span>Ver</span><div class="seg solo-movil" id="segForma"><button data-forma="semana">Semana</button><button data-forma="dia">Día</button></div><div class="seg" id="segPeriodo">
+            <button data-p="auto" class="activa">En curso</button><button data-p="1"><span class="solo-ancho">1.º cuat.</span><span class="solo-movil">1.º</span></button>
+            <button data-p="2"><span class="solo-ancho">2.º cuat.</span><span class="solo-movil">2.º</span></button><button data-p="todo">Todo</button>
           </div></div>
+          <small id="notaPeriodo" class="solo-movil" hidden></small>
+          <div id="segDias" class="solo-movil"><button data-dia="1">Lun</button><button data-dia="2">Mar</button><button data-dia="3">Mié</button><button data-dia="4">Jue</button><button data-dia="5">Vie</button><button data-dia="6">Sáb</button></div>
           <div class="grilla-scroll"><div class="grilla" id="laGrilla"></div></div>
         </div>
         <div class="res-choques" id="resChoques"></div>
@@ -650,9 +1081,10 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
 
   <div id="vista-agenda" hidden>
     <h2>Agenda de exámenes</h2>
-    <p style="margin-bottom:12px;color:var(--muted);max-width:860px">Anotá tus parciales, recuperatorios y entregas. Cada uno te muestra cuántos días faltan
+    <button class="btn btn-ayuda solo-movil" aria-label="Para qué sirve la agenda" aria-expanded="false" aria-controls="ayudaAgenda">?</button>
+    <p id="ayudaAgenda" class="txt-ayuda" style="margin-bottom:12px;color:var(--muted);max-width:860px">Anotá tus parciales, recuperatorios y entregas. Cada uno te muestra cuántos días faltan
       y podés dejar una aclaración (qué unidades entran, qué llevar, dónde es).</p>
-    <div style="margin-bottom:14px"><button class="btn primario" id="btnExamen">➕ Agregar examen</button></div>
+    <div class="caja-examen" style="margin-bottom:14px"><button class="btn primario" id="btnExamen"><span class="solo-ancho">➕ Agregar examen</span><span class="solo-movil">+ Agregar examen</span></button></div>
     <div id="filtroAgenda"></div>
     <div class="layout-agenda">
       <div>
@@ -683,21 +1115,24 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
 
   <div id="vista-mapa" hidden>
     <h2>Mapa de correlativas</h2>
-    <p style="margin-bottom:10px;color:var(--muted);max-width:860px">Cada materia coloreada por tu estado. Las líneas van de una materia a las que la requieren.
-      Pasá el mouse por una materia para resaltar todo lo que necesitás antes; hacé clic para ver el detalle y cambiar su estado.</p>
+    <p style="margin-bottom:10px;color:var(--muted);max-width:860px"><span class="solo-ancho">Cada materia coloreada por tu estado. Las líneas van de una materia a las que la requieren.
+      Pasá el mouse por una materia para resaltar todo lo que necesitás antes; hacé clic para ver el detalle y cambiar su estado.</span><span class="solo-movil">Tocá una
+      materia para resaltar lo que necesitás antes. Las líneas van de cada una a las que la requieren.</span></p>
     <div id="mapaLeyenda" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"></div>
     <div class="panel" style="overflow:auto"><div id="mapaCont" style="padding:8px"></div></div>
+    <div class="solo-movil" id="mapaFicha" aria-live="polite"></div>
   </div>
 
   <div id="vista-simulador" hidden>
     <h2>Simulador de carrera</h2>
-    <p style="margin-bottom:12px;color:var(--muted);max-width:820px">Asigná materias pendientes a los próximos años. El simulador valida las correlatividades en cadena
+    <button class="btn btn-ayuda solo-movil" aria-label="Qué hace el simulador" aria-expanded="false" aria-controls="ayudaSim">?</button>
+    <p id="ayudaSim" class="txt-ayuda" style="margin-bottom:12px;color:var(--muted);max-width:820px">Asigná materias pendientes a los próximos años. El simulador valida las correlatividades en cadena
       (asume que aprobás todo lo que asignás a años anteriores), estima tu año de egreso y te marca desde cuándo podés pedir la excepción de correlativas. No valida horarios futuros, porque todavía no existen.</p>
     <label style="display:inline-flex;gap:7px;align-items:center;margin-bottom:14px;font-weight:600;font-size:13.5px">
       <input type="checkbox" id="chkAsumir" checked> Asumir que apruebo las materias que estoy cursando en 2026
     </label>
     <div class="sim-anios" id="simAnios"></div>
-    <div style="margin-top:12px"><button class="btn primario" id="btnAgregarAnio">+ Agregar año</button></div>
+    <div class="caja-anio" style="margin-top:12px"><div class="solo-movil" id="simSel"></div><button class="btn primario" id="btnAgregarAnio"><span class="solo-ancho">+ Agregar año</span><span class="solo-movil" aria-label="Agregar año">+ Año</span></button></div>
     <div class="sim-res" id="simRes"></div>
   </div>
 
@@ -728,7 +1163,7 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
 <footer>
   Datos: <span id="pieFuente"></span> + horarios oficiales FRH (horarios.frh.utn.edu.ar).<br>
   Herramienta oficial de ayuda a la planificación: confirmá siempre inscripciones y correlatividades en Autogestión.<br>
-  <span style="opacity:.75">Versión 2026.20261216.1f7e89f5</span>
+  <span id="pieVersion" style="opacity:.75">Versión 2026.20261217.82871eae</span>
 </footer>
 <div id="pantallaCarrera">
   <div class="login-izq">
@@ -1171,14 +1606,145 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const VISTAS = ["hoy","materias","grilla","agenda","mapa","simulador","avance"];
 let vista="hoy";
-$$(".nav-int button").forEach(b=>b.onclick=()=>{ irAVista(b.dataset.vista); render(); });
+$$(".nav-int [data-vista]").forEach(b=>b.onclick=()=>{ irAVista(b.dataset.vista); render(); });
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("ver"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("ver"),2600); }
 function irAVista(v){
   if(!VISTAS.includes(v)) return;
   if(v!=="hoy"&&typeof _tHoy!=="undefined"&&_tHoy){clearInterval(_tHoy);_tHoy=null;}
+  // En el teléfono cada vista arranca arriba; «Atrás» la devuelve a la altura en que quedó.
+  if(v!==vista&&enMovil()){ alturas[vista]=scrollY; scrollTo(0,0); }
   vista=v;
-  $$(".nav-int button").forEach(x=>x.classList.toggle("activa",x.dataset.vista===v));
+  $$(".nav-int button").forEach(x=>{
+    const act=x.id==="btnMas"?SECCIONES_MAS.includes(v):x.dataset.vista===v;
+    x.classList.toggle("activa",act);
+    if(act) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current");
+  });
   VISTAS.forEach(x=>$("#vista-"+x).hidden=x!==v);
+  queueMicrotask(acomodarHistorial);
+}
+
+/* ================= INTERFAZ MÓVIL =================
+   Actúa solo hasta 860 px, el mismo corte de los estilos. Nada de esto se guarda: es estado
+   de pantalla. */
+const MQ_MOVIL = matchMedia("(max-width:860px)");
+const enMovil = () => MQ_MOVIL.matches;
+const SECCIONES_MAS = ["simulador","avance","mapa"];
+const alturas = {};
+
+/* Hoja «Más». No repite lógica: cada fila aprieta el botón que ya existe en la cabecera. Por
+   eso Sincronizar falta cuando su botón está oculto y Reiniciar conserva su advertencia. */
+function abrirMas(){
+  const fila=(id,texto,valor)=>$("#"+id).hidden?"":
+    `<button data-mas="${id}">${texto}${valor?`<span>${escHTML(valor)}</span>`:""}</button>`;
+  $("#modal").innerHTML=`
+    <button class="cerrar" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+    <h3>${escHTML(CARRERA.nombre)}</h3>
+    <div class="sub">${escHTML(CARRERA.normativa)} · Horarios ${escHTML(rotuloOferta())}</div>
+    <div class="hoja-mas"><b>Secciones</b>
+      ${SECCIONES_MAS.map(v=>`<button data-ir="${v}" ${v===vista?`aria-current="page"`:""}>${$(`.nav-int [data-vista="${v}"]`).textContent}</button>`).join("")}
+      <b>Ajustes y datos</b>
+      ${fila("btnCarrera","Cambiar carrera",cortoDe(CARRERA.nombre))}
+      ${fila("btnTema","Tema",temaActual()==="oscuro"?"Oscuro":"Claro")}
+      ${fila("btnSync","Sincronizar",usuario?(usuario.email||"Sesión iniciada"):"Sin sesión")}
+      ${fila("btnExportar","Exportar mis datos")}
+      ${fila("btnImportar","Importar mis datos")}
+      ${fila("btnReiniciar","Reiniciar")}
+    </div>
+    <div class="hoja-version">${$("#pieVersion").textContent}</div>`;
+  $$("#modal [data-ir]").forEach(b=>b.onclick=()=>{ cerrarModal(); irAVista(b.dataset.ir); render(); });
+  conectarHoja();
+  $("#velo").classList.add("abierto");
+}
+const conectarHoja = () => $$("#modal [data-mas]").forEach(b=>b.onclick=()=>{
+  const original=$("#"+b.dataset.mas);
+  if(b.dataset.mas==="btnTema"){ original.click(); abrirMas(); return; }   // se ve el cambio sin salir
+  cerrarModal(); original.click();
+});
+$("#btnMas").onclick=abrirMas;
+/* Menú ⋯ de una pantalla: cada fila aprieta un botón que ya existe. */
+function abrirMenu(titulo,filas){
+  $("#modal").innerHTML=`
+    <button class="cerrar" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+    <h3>${titulo}</h3>
+    <div class="hoja-mas">${filas.map(([id,texto])=>`<button data-mas="${id}">${texto}</button>`).join("")}</div>`;
+  conectarHoja();
+  $("#velo").classList.add("abierto");
+}
+$("#btnMenuMaterias").onclick=()=>abrirMenu("Materias",[["btnAutogestion","Importar desde autogestión"]]);
+/* Botón «?»: muestra u oculta la explicación de la pantalla. */
+$$(".btn-ayuda").forEach(b=>b.onclick=()=>
+  b.setAttribute("aria-expanded",$("#"+b.getAttribute("aria-controls")).classList.toggle("abierta")));
+
+/* ---- botón Atrás ----
+   Para el teléfono las siete vistas son una sola página: sin esto, Atrás cierra la app. Cada
+   vista y cada ventana abierta dejan un paso {v: vista, m: hay ventana} en el historial.
+   Nadie tiene que acordarse de avisar: acomodarHistorial() compara lo que hay en pantalla con
+   el último paso anotado y corrige la diferencia, sea quien sea el que abrió o cerró. */
+let volviendo=false;      // hay un history.back() nuestro en camino
+const capaAbierta = () =>     // qué cerrar, de adelante hacia atrás, o null si no hay nada
+  $("#pantallaLogin").classList.contains("abierta") ? () => cerrarLogin()
+  : $("#pantallaCarrera").classList.contains("abierta") && !$("#carCancelar").hidden ? () => cerrarPantallaCarrera()
+  // por el fondo, no con cerrarModal(): es el camino que resuelve preguntarConflicto()
+  : $("#velo").classList.contains("abierto") ? () => $("#velo").click() : null;
+function empezarHistorial(){
+  history.scrollRestoration="manual";
+  history.replaceState({app:1,v:vista,m:false},"");
+}
+function acomodarHistorial(){
+  const h=history.state&&history.state.app?history.state:null;
+  if(volviendo||(!h&&!enMovil())) return;
+  if(!h) return empezarHistorial();
+  const m=!!capaAbierta();
+  // Se cerró la ventana con un botón: su paso sobra, y dejarlo haría que el próximo Atrás no hiciera nada.
+  if(h.v===vista&&h.m&&!m){ volviendo=true; history.back(); return; }
+  // Si además se cambió de vista, el paso de la ventana se aprovecha para la vista nueva.
+  if(h.v!==vista) history[h.m?"replaceState":"pushState"]({app:1,v:vista,m:false},"");
+  if(m&&!history.state.m) history.pushState({app:1,v:vista,m:true},"");
+}
+addEventListener("popstate",e=>{
+  if(volviendo){ volviendo=false; acomodarHistorial(); return; }
+  const h=e.state, cerrar=capaAbierta();
+  if(!h||!h.app) return;
+  if(cerrar) return cerrar();
+  if(h.m) return acomodarHistorial();          // «adelante» hacia una ventana que ya no está
+  if(h.v===vista){ history.back(); return; }   // un paso sin nada para deshacer: se saltea
+  irAVista(h.v); render(); scrollTo(0,alturas[h.v]||0);
+});
+if(enMovil()) empezarHistorial(); else if(history.state) history.replaceState(null,"");
+// Al girar el teléfono. Con onchange y no con addEventListener: los Safari viejos no lo tienen
+// acá, y un error en este punto dejaría sin arrancar a toda la app.
+MQ_MOVIL.onchange=()=>{ acomodarHistorial(); if(CARRERA){ aplicarTextosCarrera(); render(); } };  // la primera vez todavía no hay carrera elegida
+/* Se mira la clase de cada capa en vez de llamar a una función desde cada ventana: son más de
+   diez lugares y alcanzaría con olvidarse de uno para que Atrás se desordene. */
+let tituloHoja="";
+const alCambiarCapa=()=>{
+  const t=$("#velo").classList.contains("abierto")?($("#modal h3")?.textContent||"ventana"):"";
+  if(t&&t!==tituloHoja) $("#modal").scrollTop=0;    // otra ventana: no hereda la altura de la anterior
+  tituloHoja=t; acomodarHistorial();
+};
+{ const obs=new MutationObserver(alCambiarCapa);
+  ["#velo","#pantallaLogin","#pantallaCarrera"].forEach(s=>obs.observe($(s),{attributes:true,attributeFilter:["class"]}));
+  obs.observe($("#modal"),{childList:true}); }
+
+/* ---- TECLADO ----
+   El teclado tapa la parte de abajo sin avisarle a la página. visualViewport dice qué pedazo
+   queda a la vista; con eso la ventana se achica y Guardar queda arriba del teclado. */
+if(window.visualViewport){
+  const vv=visualViewport, raiz=document.documentElement;
+  const medir=()=>{
+    const tapa=raiz.clientHeight-vv.height;
+    // scale: con la página agrandada a mano también se ve menos, y eso no es el teclado
+    const abierto=enMovil()&&vv.scale<1.05&&tapa>120;
+    raiz.classList.toggle("con-teclado",abierto);
+    for(const [k,n] of [["--vv-tope",vv.offsetTop],["--vv-alto",vv.height],["--teclado",Math.max(0,tapa-vv.offsetTop)]])
+      if(abierto) raiz.style.setProperty(k,n+"px"); else raiz.style.removeProperty(k);
+    return abierto;
+  };
+  vv.addEventListener("scroll",medir);
+  vv.addEventListener("resize",()=>{
+    const campo=document.activeElement;
+    if(medir()&&$("#modal").contains(campo)) campo.scrollIntoView({block:"nearest"});
+  });
 }
 
 /* ================= CARRERA ACTIVA ================= */
@@ -1200,7 +1766,8 @@ function carreraGuardada(){
 const cortoDe = n => n.replace(/^Ingenier[íi]a\s+(en\s+)?/i,"");
 function aplicarTextosCarrera(){
   document.title = `Planificador Académico — ${CARRERA.nombre} · UTN Haedo`;
-  $("#h1Carrera").textContent = `Planificador Académico — ${CARRERA.nombre}`;
+  // En el teléfono la cabecera es una sola línea: queda nada más que la carrera.
+  $("#h1Carrera").textContent = (enMovil()?"":"Planificador Académico — ")+CARRERA.nombre;
   $("#pieFuente").textContent = CARRERA.fuente || CARRERA.normativa;
   $("#btnCarrera").textContent = "🎓 " + cortoDe(CARRERA.nombre);
   $("#btnCarrera").title = `Estás en ${CARRERA.nombre}. Tocá para cambiar de carrera.`;
@@ -1217,6 +1784,7 @@ function usarCarrera(slug){
      desplegada la checklist de otra carrera y el calendario, parado en un mes ajeno. */
   ckAbiertas = new Set();
   calDiaElegido = null;
+  mapaSel = null; simVisto = 0;
   calAncla = (()=>{ const d=new Date(); d.setDate(1); d.setHours(0,0,0,0); return d; })();
   aplicarTextosCarrera();
   irAVista("hoy");
@@ -1236,6 +1804,7 @@ function renderListaCarreras(){
     const plan=(carrera.normativa.match(/Plan\s+\d{4}/i)||[carrera.normativa])[0];
     const b=document.createElement("button");
     b.className="carrera-op"+(carreraTildada===slug?" activa":"");
+    b.setAttribute("aria-pressed",carreraTildada===slug);   // el tilde solo se ve
     b.innerHTML=`<span><span class="nom">${escHTML(carrera.nombre)}</span>
       <span class="det">${escHTML(plan)} · ${ob} materias${el?` + ${el} electiva${el>1?"s":""}`:""}</span></span>
       <span class="tilde" aria-hidden="true">✓</span>`;
@@ -1549,7 +2118,7 @@ function abrirModalRegimen(o){
       <textarea id="rgLetra" class="inp-form" maxlength="300" style="height:60px;resize:vertical"
         placeholder="Ej.: 75% de asistencia.">${escHTML(c.letraChica||"")}</textarea></section>
     <div id="rgError" class="aviso" style="display:none"></div>
-    <div style="display:flex;gap:8px;margin-top:14px">
+    <div class="pie-modal" style="display:flex;gap:8px;margin-top:14px">
       <button class="btn primario" id="rgGuardar">Guardar</button>
       <button class="btn" id="rgVolver">Cancelar</button></div>`;
   $("#rgPromo").onchange=()=>{ $("#rgBloquePromo").hidden=!$("#rgPromo").checked; };
@@ -1636,6 +2205,9 @@ function eliminarExamen(id){
 }
 function renderMaterias(){
   const cont=$("#contMaterias"); cont.innerHTML="";
+  // en el teléfono, importar es el botón principal solo mientras no cargaste nada
+  $("#vista-materias").toggleAttribute("data-vacia",!MATERIAS.some(m=>est(m.o)!=="sin"));
+  $$("#segFiltro button").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("activa")));
   const grupos=NIVELES.map(n=>({tit:`Nivel ${romano(n)}`,ms:MATERIAS.filter(m=>!m.electiva&&m.nivel===n)}));
   const electivas=MATERIAS.filter(m=>m.electiva);
   if (electivas.length) grupos.push({tit:"Electivas",ms:electivas,elec:true});
@@ -1749,8 +2321,10 @@ $("#btnAutogestion").onclick=()=>{
     <section><b>Cómo hacerlo</b>
       <ol style="font-size:13px;margin-left:18px;line-height:1.7">
         <li>Entrá a tu estado académico en autogestión.</li>
-        <li>Seleccioná el listado con el mouse y copialo (<b>Ctrl+C</b>).</li>
-        <li>Pegalo acá abajo (<b>Ctrl+V</b>). No importa el formato ni el orden.</li>
+        <li class="solo-ancho">Seleccioná el listado con el mouse y copialo (<b>Ctrl+C</b>).</li>
+        <li class="solo-ancho">Pegalo acá abajo (<b>Ctrl+V</b>). No importa el formato ni el orden.</li>
+        <li class="solo-movil">Dejá apretado el texto, elegí <b>Seleccionar todo</b> y después <b>Copiar</b>.</li>
+        <li class="solo-movil">Dejá apretado el recuadro de acá abajo y elegí <b>Pegar</b>. No importa el formato ni el orden.</li>
       </ol>
       <small style="color:var(--gris)">Si solo tenés una captura de pantalla, la app no puede leer imágenes: en ese caso cargá las materias a mano desde la lista.</small></section>
     <textarea id="agInput" class="inp-form" style="height:120px;resize:vertical" placeholder="Ej.:&#10;Análisis Matemático I    Aprobada    8&#10;Química General          Regular&#10;Física I                 Cursando"></textarea>
@@ -1758,7 +2332,7 @@ $("#btnAutogestion").onclick=()=>{
       <input type="checkbox" id="agReemplazar"> Reemplazar mis estados, notas de final y horario (si no, se combina con lo que ya tenés)</label>
     <small style="display:block;color:var(--gris);margin-top:4px">Tu agenda de exámenes, los regímenes de cursada y los aplazos no se tocan en ningún caso.</small>
     <div id="agError" class="aviso" style="display:none"></div>
-    <div style="display:flex;gap:8px;margin-top:14px">
+    <div class="pie-modal" style="display:flex;gap:8px;margin-top:14px">
       <button class="btn primario" id="agLeer">Leer listado</button>
       <button class="btn" onclick="cerrarModal()">Cancelar</button>
     </div>
@@ -1773,14 +2347,14 @@ $("#btnAutogestion").onclick=()=>{
     err.style.display="none";
     cont.innerHTML=`<b style="font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--gris)">
         ${detectadas.length} materia${detectadas.length>1?"s":""} reconocida${detectadas.length>1?"s":""} — destildá lo que no quieras importar</b>
-      <div style="max-height:230px;overflow:auto;border:1px solid var(--borde);border-radius:8px;margin-top:6px">
+      <div class="sin-tope" style="max-height:230px;overflow:auto;border:1px solid var(--borde);border-radius:8px;margin-top:6px">
         ${detectadas.map(d=>`<label class="sim-op" style="padding:7px 10px">
           <input type="checkbox" class="agFila" value="${d.o}" data-estado="${d.estado}" data-nota="${d.nota==null?"":d.nota}" data-com="${d.comision||""}" checked>
           <span><b>${porOrden[d.o].nombre}</b>
             <span class="pill ${ESTADOS[d.estado].cls}" style="margin-left:6px">${ESTADOS[d.estado].txt}</span>
             ${d.nota!=null?`<span class="chip chip-cursable">nota ${d.nota}</span>`:""}
             ${d.comision?`<span class="chip chip-rendible">comisión ${d.comision}</span>`:""}
-            ${d.inferido?`<span class="chip chip-compartida" title="La línea no decía el estado; lo deduje porque tenía nota y fecha. Revisalo.">deducido</span>`:""}
+            ${d.inferido?`<span class="chip chip-compartida" title="La línea no decía el estado; lo deduje porque tenía nota y fecha. Revisalo.">deducido</span><small class="solo-movil" style="color:var(--muted)"> No decía el estado: lo deduje porque tenía nota y fecha. Revisalo.</small>`:""}
           </span></label>`).join("")}
       </div>
       ${sinEstado?`<div style="font-size:12.5px;color:var(--gris);font-weight:600;margin-top:6px">
@@ -1789,6 +2363,7 @@ $("#btnAutogestion").onclick=()=>{
           ${noRec.length} línea${noRec.length>1?"s":""} que no pude interpretar (revisalas y cargalas a mano)</summary>
         <div style="font-size:12px;color:var(--muted);padding:6px 4px;max-height:120px;overflow:auto">${noRec.map(l=>l.replace(/</g,"&lt;")).join("<br>")}</div></details>`:""}
       <button class="btn primario" id="agAplicar" style="margin-top:12px">Aplicar a mis materias</button>`;
+    if(enMovil()) cont.scrollIntoView({block:"start"});
     $("#agAplicar").onclick=()=>{
       const filas=[...document.querySelectorAll(".agFila:checked")];
       if(!filas.length) return toast("No seleccionaste ninguna materia");
@@ -1815,7 +2390,7 @@ $("#btnAutogestion").onclick=()=>{
 /* ================= MODAL DETALLE ================= */
 function reqHTML(o,tipo){
   const e=est(o); const ok = tipo==="a" ? aprobada(o) : cursadaOk(o);
-  return `<span class="pill ${ok?"est-aprobada":ESTADOS[e].cls}" title="${ESTADOS[e].txt}">${ok?"✔":"✘"} ${porOrden[o].nombre}</span>`;
+  return `<span class="pill ${ok?"est-aprobada":ESTADOS[e].cls}" title="${ESTADOS[e].txt}">${ok?"✔":"✘"} ${porOrden[o].nombre}<span class="solo-movil"> · ${ESTADOS[e].txt}</span></span>`;
 }
 function abrirModal(o){
   const m=porOrden[o], c=CORR[o]||{c:[],a:[]}, e=est(o);
@@ -1842,9 +2417,10 @@ function abrirModal(o){
     <section><b>Para cursar necesitás</b><div class="lista-req">${
       (c.c.length||c.a.length) ? [
         ...c.c.map(x=>reqHTML(x,"c")),
-        ...c.a.map(x=>reqHTML(x,"a")+`<small style="align-self:center;color:var(--gris);font-weight:700">(aprobada)</small>`)
+        ...c.a.map(x=>`<span class="req-a">${reqHTML(x,"a")}<small style="align-self:center;color:var(--gris);font-weight:700"><span class="solo-ancho">(aprobada)</span><span class="solo-movil">exige final</span></small></span>`)
       ].join("") : `<span style="color:var(--gris);font-weight:600">Sin correlativas.</span>`}</div>
-      <small style="color:var(--gris)">Las marcadas “(aprobada)” exigen final aprobado; el resto, al menos cursada regularizada.</small></section>
+      <small class="solo-movil" style="color:var(--gris)">Donde dice “exige final” tiene que estar aprobada; en el resto alcanza con la cursada regularizada.</small>
+      <small class="solo-ancho" style="color:var(--gris)">Las marcadas “(aprobada)” exigen final aprobado; el resto, al menos cursada regularizada.</small></section>
     <section><b>Para rendir el final necesitás aprobadas</b><div class="lista-req">${
       o===INTEGRADORA ? `<span class="aviso" style="display:block">Todas las asignaturas previas del plan.</span>`
       : (c.c.length||c.a.length) ? [...new Set([...c.c,...c.a])].map(x=>reqHTML(x,"a")).join("")
@@ -1854,7 +2430,7 @@ function abrirModal(o){
       ${d.dr.length?`<div style="font-size:13px">📝 Para rendir: <b>${nombres(d.dr)}</b></div>`:""}</section>`:""}
     <section><b>Comisiones · horarios ${rotuloOferta()}</b>${ coms.length ? coms.map(cc=>`
       <div style="font-size:13px;padding:4px 0;border-bottom:1px dashed var(--linea)">
-        <b>${escHTML(cc.curso)}</b>${cc.compartida?` <span class="chip chip-compartida" title="No hay comisión propia del plan 2023 este ciclo; es la misma clase que dicta el plan anterior.">compartida plan 94</span>`:""}
+        <b>${escHTML(cc.curso)}</b>${cc.compartida?` <span class="chip chip-compartida" title="No hay comisión propia del plan 2023 este ciclo; es la misma clase que dicta el plan anterior.">compartida plan 94</span><small class="solo-movil" style="color:var(--muted)"> (es la misma clase que dicta el plan anterior)</small>`:""}
         ${cc.dictado==="1"?`<span class="chip chip-bloq">1.º cuat.</span>`:cc.dictado==="2"?`<span class="chip chip-bloq">2.º cuat.</span>`:""}
         ${cc.modalidad==="virtual"?`<span class="chip chip-cursable">virtual</span>`:""}
         — ${cc.bloques.map(b=>`${DIAS[b.dia]} ${hm(b.inicio)}–${hm(b.fin)}${b.aula&&b.aula!=="Virtual"?` (Aula ${escHTML(b.aula)})`:""}`).join(" · ")}
@@ -1948,13 +2524,25 @@ function renderGrillaLista(){
         </label>`).join("")}</div>`;
     el.querySelectorAll("input[type=radio]").forEach(r=>r.onchange=()=>{
       ST.grilla[+r.dataset.o]=r.dataset.com;
-      if (est(+r.dataset.o)!=="cursando"){ ST.estados[+r.dataset.o]="cursando"; toast(`${m.nombre} marcada como «Cursando»`); }
-      guardar(); render();
+      const nueva=est(+r.dataset.o)!=="cursando";
+      if (nueva){ ST.estados[+r.dataset.o]="cursando"; toast(`${m.nombre} marcada como «Cursando»`); }
+      guardar(); sinCorrer(render);
+      // en el teléfono la semana no está al lado para ver que se pisan
+      const ch=enMovil()&&detectarChoques(comisionesElegidas()).find(x=>x.a.orden===m.o||x.b.orden===m.o);
+      if(ch) toast(`⚠ ${m.nombre} ${nueva?"quedó como «Cursando» y ":""}se superpone con ${porOrden[(ch.a.orden===m.o?ch.b:ch.a).orden].nombre} el ${DIAS[ch.dia].toLowerCase()}`);
     });
     const q=el.querySelector("[data-quitar]");
-    if(q) q.onclick=()=>{ delete ST.grilla[m.o]; guardar(); render(); };
+    if(q) q.onclick=()=>{ delete ST.grilla[m.o]; guardar(); sinCorrer(render); };
     cont.appendChild(el);
   }
+}
+/* En el teléfono lo que aparece arriba de una lista al tildar la empujaba bajo el dedo: el
+   aviso de superposición en el horario, el error de otra materia en el simulador. Chrome lo
+   compensa solo a veces; Safari, nunca. `sel` es lo que tiene que quedar quieto. */
+function sinCorrer(dibujar,sel="#listaCursables"){
+  const tope=()=>$(sel)?.getBoundingClientRect().top??0, antes=tope();
+  dibujar();
+  if(enMovil()) scrollBy(0,tope()-antes);
 }
 const claveCom = c => c.manual ? "M"+c.mid : c.curso+"|"+norm(c.materia);
 /* Cambiar el juego de horarios deja las comisiones elegidas apuntando a claves
@@ -2060,11 +2648,16 @@ function renderGrilla(){
     ? "El calendario cargado no alcanza para saber en qué cuatrimestre estás: se muestran todas las comisiones."
     : cg.enCurso ? `Cuatrimestre en curso (${cg.q}.º)`
                  : `Hoy no hay cursada: se muestra el ${cg.q}.º cuatrimestre, que es el que viene.`;
+  pintarModoHorario(cg,bAuto);
   const coms=comisionesElegidas().filter(visibleEnPeriodo);
   const choques=detectarChoques(coms);
   const enChoque=new Set(); choques.forEach(c=>{enChoque.add(claveCom(c.a)+c.ba.dia+c.ba.inicio);enChoque.add(claveCom(c.b)+c.bb.dia+c.bb.inicio);});
+  if(enMovil()) dibujarMovil(coms,enChoque); else dibujarSemana(coms,enChoque);
+  resumenGrilla(coms,choques);
+}
+function dibujarSemana(coms,enChoque){
   const {ini:GI,fin:GF}=rangoGrilla(coms);
-  const g=$("#laGrilla"); g.innerHTML="";
+  const g=$("#laGrilla"); g.className="grilla"; g.innerHTML="";
   g.insertAdjacentHTML("beforeend",`<div class="g-col-cab">Hora</div>`+[1,2,3,4,5,6].map(d=>`<div class="g-col-cab">${DIAS[d]}</div>`).join(""));
   for (let t=GI;t<GF;t+=60){
     g.insertAdjacentHTML("beforeend",`<div class="g-hora" style="height:45px">${hm(t)}</div>`+[1,2,3,4,5,6].map(d=>`<div class="g-celda" data-d="${d}" data-t="${t}"></div>`).join(""));
@@ -2090,8 +2683,13 @@ function renderGrilla(){
     div.innerHTML=`${escHTML(porOrden[c.orden].nombre)}<small>${hm(b.inicio)}–${hm(b.fin)}${lugar?" · "+escHTML(lugar):""}</small>`;
     celda.appendChild(div);
   }
+}
+function resumenGrilla(coms,choques){
   const hs=coms.reduce((t,c)=>t+porOrden[c.orden].hs,0);
   $("#cargaSemanal").textContent=coms.length?`${coms.length} materias · ${hs} hs cátedra/semana`:"";
+  // en la computadora el número del cuatrimestre se lee al pasar el mouse por «En curso»
+  const q=periodoGrilla==="auto"?cuatriDeLaGrilla().q:null;
+  if(enMovil()&&coms.length&&q) $("#cargaSemanal").textContent+=` · ${q}.º cuatrimestre`;
   const rc=$("#resChoques");
   const ocupados=[];
   for(const c of coms) for(const b of c.bloques) for(const oc of (ST.ocupado||[])){
@@ -2106,6 +2704,175 @@ function renderGrilla(){
   rc.innerHTML = !coms.length ? "" : avisos.length ? avisos.join("") : `<div class="ok-choques">✔ Sin superposiciones de horario.</div>`;
 }
 $("#segPeriodo").onclick=e=>{ const b=e.target.closest("[data-p]"); if(!b)return; periodoGrilla=b.dataset.p; renderGrilla(); };
+
+/* ---- el horario en el teléfono ----
+   Usa el mismo #laGrilla que la computadora, dibujado para 360 px: columnas de 55, nombres
+   abreviados y cada bloque se toca. Nada de esto se guarda: es estado de pantalla. */
+let modoHorario="semana", formaHorario="semana", diaHorario=null;
+// El día elegido vale por hoy: si la app queda abierta, mañana vuelve a abrir en el día que es. El domingo abre el lunes.
+const diaDelHorario = () => diaHorario&&diaHorario.el===hoyISO() ? diaHorario.dia : diaModelo(new Date())%7||1;
+function pintarModoHorario(cg,bAuto){
+  const V=$("#vista-grilla"), nota=$("#notaPeriodo");
+  V.dataset.modo=modoHorario; V.dataset.forma=formaHorario;
+  V.toggleAttribute("data-vacia",!comisionesElegidas().length);
+  $$("#segModo button").forEach(b=>b.classList.toggle("activa",b.dataset.modo===modoHorario));
+  $$("#segForma button").forEach(b=>b.classList.toggle("activa",b.dataset.forma===formaHorario));
+  $$("#segDias button").forEach(b=>b.classList.toggle("activa",+b.dataset.dia===diaDelHorario()));
+  $$("#vista-grilla .seg button,#segDias button").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("activa")));
+  nota.hidden=periodoGrilla!=="auto"||cg.enCurso; nota.textContent=bAuto?bAuto.title:"";
+}
+$("#segModo").onclick=e=>{ const b=e.target.closest("[data-modo]"); if(!b) return; modoHorario=b.dataset.modo; scrollTo(0,0); renderGrilla(); };
+$("#segForma").onclick=e=>{ const b=e.target.closest("[data-forma]"); if(!b) return; formaHorario=b.dataset.forma; diaHorario=null; renderGrilla(); };
+$("#segDias").onclick=e=>{ const b=e.target.closest("[data-dia]"); if(!b) return; diaHorario={dia:+b.dataset.dia,el:hoyISO()}; renderGrilla(); };
+$("#btnMenuHorario").onclick=()=>abrirMenu("Horario",[["btnExterna","Agregar materia de otra regional"],
+  ["btnOcupado","Agregar tiempo ocupado"],["btnActualizarHorarios","Actualizar horarios"],
+  ["btnPng","Guardar como imagen"],["btnIcs","Pasar al calendario (.ics)"]]);
+/* Al girar el teléfono cambian la escala y los nombres. Solo si cambió el ancho: el alto también
+   cambia cuando se esconde la barra del navegador, y ahí no hay que redibujar. */
+const volverAMedir=()=>({grilla:renderGrilla,simulador:renderSim,mapa:renderMapa})[vista]?.();
+let anchoGrilla=innerWidth, eraMovil=enMovil();
+addEventListener("resize",()=>{
+  if(innerWidth===anchoGrilla) return;
+  const tocaMovil=eraMovil||enMovil(); anchoGrilla=innerWidth; eraMovil=enMovil();
+  if(tocaMovil) volverAMedir();
+});
+// Si la letra termina de bajar después de dibujar, los nombres quedaron medidos con otra.
+if(document.fonts) document.fonts.addEventListener("loadingdone",()=>{ if(enMovil()) volverAMedir(); });
+
+/* Abreviaturas. Cada palabra se mide con la letra real y se acorta solo si no entra en la
+   columna: primero la abreviatura usual y si no, cortando antes de una vocal y con punto, como
+   pide la ortografía («Electrot.»). Nunca se parte una palabra sin avisar. */
+const CORTAS={ingenieria:"Ing.",ambiental:"Amb.",mediciones:"Medic.",matematico:"Mat.",matematica:"Mat.",matematicas:"Mat.",
+  introduccion:"Intro.",analisis:"Anál.",probabilidad:"Prob.",estadistica:"Estad.",tecnologia:"Tecn.",sistemas:"Sist.",
+  organizacion:"Org.",industrial:"Ind.",industriales:"Ind.",aeronauticos:"Aeron.",aeronauticas:"Aeron.",aeronautica:"Aeron.",
+  espaciales:"Espac.",espacial:"Espac.",aeroespaciales:"Aeroesp.",aeroespacial:"Aeroesp.",electronica:"Electrón.",
+  electronicas:"Electrón.",electrotecnia:"Electrot.",electricas:"Eléctr.",electrica:"Eléctr.",computadora:"Comput.",
+  representacion:"Repres.",materiales:"Mater.",ferroviaria:"Ferrov.",ferroviarias:"Ferrov.",ferroviario:"Ferrov.",
+  aplicada:"Aplic.",seguridad:"Segur.",mantenimiento:"Manten.",mecanica:"Mecán.",geometria:"Geom.",analitica:"Analít.",
+  fundamentos:"Fund.",informatica:"Inform.",fabricacion:"Fabric.",programacion:"Program."};
+const CONECTORES=new Set(["de","del","la","las","los","el","y","e","en","a","al","por","para","no"]);
+function abreviarPalabra(p,cabe){
+  if(cabe(p)) return p;
+  const usual=CORTAS[norm(p)], vocal=/[aeiouáéíóú]/i;
+  if(usual&&cabe(usual)) return usual;
+  for(let k=p.length-2;k>1;k--)
+    if(!vocal.test(p[k-1])&&vocal.test(p[k])&&cabe(p.slice(0,k)+".")) return p.slice(0,k)+".";
+  return p.slice(0,2)+".";
+}
+function abreviar(nombre,cabe,max=3){
+  let ps=nombre.replace(/\(.*?\)/g," ").replace(/[,;]/g," ").trim().split(/\s+/);
+  const num=ps.length>1&&/^([IVX]+|\d+)$/.test(ps[ps.length-1])?ps.pop():"";
+  // «Materiales No Metálicos»: el «No» es lo que la distingue, así que se queda y no ocupa lugar
+  const neg=ps.some(p=>norm(p)==="no");
+  if(ps.length>2) ps=ps.filter(p=>!CONECTORES.has(norm(p))||(neg&&norm(p)==="no"));
+  return [...ps.slice(0,neg?max+1:max).map(p=>abreviarPalabra(p,cabe)),num].filter(Boolean).join(" ")||nombre;
+}
+// Si dos materias de la carrera quedan iguales, esta lleva más palabras.
+function nombreCorto(o,cabe){
+  const n=porOrden[o].nombre, t=abreviar(n,cabe);
+  return MATERIAS.some(m=>m.o!==o&&abreviar(m.nombre,cabe)===t)?abreviar(n,cabe,5):t;
+}
+const _regla=document.createElement("canvas").getContext("2d");
+function medidasMovil(g=$("#laGrilla")){
+  const col=(g.clientWidth-26)/6, letra=Math.max(8.6,Math.min(11,innerWidth/36));
+  _regla.font=`700 ${letra}px "Public Sans","Segoe UI",system-ui,sans-serif`;
+  return {col, letra, cabe:(t,corrido=0)=>_regla.measureText(t).width<=col-9-corrido};
+}
+
+/* Una pieza es un bloque dibujable: {b, c} si es una clase, {b, oc} si es tiempo ocupado. */
+const piezasClase = coms => coms.flatMap(c=>c.bloques.map(b=>({c,b})));
+const piezasOcupado = () => (ST.ocupado||[]).flatMap(oc=>oc.bloques.map(b=>({oc,b})));
+const sePisan = (p,q) => p.b.dia===q.b.dia&&p.b.inicio<q.b.fin&&q.b.inicio<p.b.fin;
+function dibujarMovil(coms,enChoque){
+  if(modoHorario!=="semana") return;
+  const g=$("#laGrilla"), piezas=[...piezasOcupado(),...piezasClase(coms)];
+  g.className=formaHorario==="dia"||!piezas.length?"lista-dia":"grilla";
+  if(!piezas.length) g.innerHTML=`<p class="vacio">${comisionesElegidas().length
+    ? "Ninguna de las materias que elegiste se dicta en ese cuatrimestre."
+    : "Todavía no elegiste ninguna comisión. Podés armar el horario automáticamente o buscarlas en «Elegir materias»."}</p>`;
+  else if(formaHorario==="dia") diaMovil(piezas,coms,enChoque);
+  else semanaMovil(piezas,coms,enChoque);
+}
+const lugarBloque = (c,b) => lugarClase(c,b).replace("Aula Aula","Aula");   // en las externas el aula se escribe a mano
+const esChoque = (p,enChoque) => !!p.c&&enChoque.has(claveCom(p.c)+p.b.dia+p.b.inicio);
+// El simulador la usa con su propio cuadro y una altura fija por hora.
+function semanaMovil(piezas,coms,enChoque,g=$("#laGrilla"),fija){
+  const {col,letra,cabe}=medidasMovil(g), renglon=letra*1.15;
+  const GI=Math.floor(Math.min(...piezas.map(p=>p.b.inicio))/60)*60, GF=Math.ceil(Math.max(...piezas.map(p=>p.b.fin))/60)*60;
+  // La semana se estira o se achica para entrar en la pantalla, sin bajar de 27 px por hora.
+  const libre=innerHeight-(g.getBoundingClientRect().top+scrollY)-26-$("nav").offsetHeight;
+  const hora=fija||Math.max(27,Math.min(75,Math.floor(libre*60/(GF-GI)))), y=m=>(m-GI)*hora/60;
+  g.style.setProperty("--letra",letra+"px"); g.style.setProperty("--hora",hora+"px");
+  let horas=""; for(let t=GI;t<GF;t+=60) horas+=`<span style="top:${y(t)}px">${t/60}</span>`;
+  g.innerHTML=`<div class="g-col-cab"></div>`+[1,2,3,4,5,6].map(d=>`<div class="g-col-cab">${DIAS[d].slice(0,3)}</div>`).join("")
+    +`<div class="g-horas" style="height:${y(GF)}px">${horas}</div>`+[1,2,3,4,5,6].map(d=>`<div class="g-dia" data-d="${d}"></div>`).join("");
+  for(const grupo of [piezas.filter(p=>p.oc),piezas.filter(p=>p.c)]){
+    /* Las que se pisan van en cascada, como ventanas apiladas: cada una un poco corrida a la
+       derecha y dejando a la vista al menos un renglón de la de abajo. */
+    const puestas=[];
+    for(const p of grupo.sort((a,b)=>a.b.inicio-b.b.inicio)){
+      const abajo=puestas.filter(q=>sePisan(p,q));
+      p.nivel=Math.min(3,Math.max(0,...abajo.map(q=>q.nivel+1)));
+      p.top=Math.max(y(p.b.inicio),...abajo.map(q=>q.top+renglon+4));
+      p.alto=Math.max(renglon+4,y(p.b.fin)-p.top-1); p.visible=p.alto;
+      abajo.forEach(q=>q.visible=Math.min(q.visible,p.top-q.top));
+      puestas.push(p);
+    }
+    // a la de más arriba siempre le quedan unos 25 px para el nombre
+    const paso=Math.min(10,(col-34)/Math.max(1,...puestas.map(p=>p.nivel)));
+    for(const p of puestas){
+      const angosto=t=>cabe(t,paso*p.nivel);
+      const el=document.createElement("button"), {b}=p;
+      el.className=p.oc?"bloque-ocupado":"bloque"+(esChoque(p,enChoque)?" choque":"");
+      el.style.cssText=`top:${p.top}px;height:${p.alto}px;left:${1+paso*p.nivel}px;z-index:${(p.oc?1:2)+p.nivel};`
+        +(p.oc?`border-color:${p.oc.color}`:`background-color:${colorMateria(p.c.orden)}`);
+      el.setAttribute("aria-label",`${p.oc?p.oc.titulo+", tiempo ocupado":`${porOrden[p.c.orden].nombre}, ${p.c.curso}`}, ${DIAS[b.dia].toLowerCase()} de ${hm(b.inicio)} a ${hm(b.fin)}${esChoque(p,enChoque)?", superpuesta":""}`);
+      const renglones=Math.max(1,Math.floor((p.visible-3)/renglon));
+      el.innerHTML=`<span style="max-height:${renglones*renglon}px">${escHTML(p.oc?abreviar(p.oc.titulo,angosto):nombreCorto(p.c.orden,angosto))}</span>`
+        +(p.c&&p.visible===p.alto?`<small>${hm(b.inicio)}</small>`:"");
+      el.onclick=()=>abrirBloque(p,coms);
+      g.querySelector(`.g-dia[data-d="${b.dia}"]`).appendChild(el);
+    }
+  }
+}
+function diaMovil(piezas,coms,enChoque){
+  const g=$("#laGrilla"), d=diaDelHorario(), L=piezas.filter(p=>p.b.dia===d).sort((a,b)=>a.b.inicio-b.b.inicio);
+  if(!L.length){ g.innerHTML=`<p class="vacio">No tenés nada cargado el ${DIAS[d].toLowerCase()}.</p>`; return; }
+  let hasta=null;
+  g.innerHTML=L.map(({b,c,oc},i)=>{
+    const libre=hasta!==null&&b.inicio-hasta>=30?`<div class="hueco-dia">${duracionHumana(b.inicio-hasta)} libre</div>`:"";
+    hasta=Math.max(hasta||0,b.fin);
+    const lugar=c?lugarBloque(c,b):"";
+    return libre+`<button class="ev-dia" data-i="${i}"><span class="hora"><b>${hm(b.inicio)}</b>${hm(b.fin)}</span>
+      <i style="background:${oc?oc.color:colorMateria(c.orden)}"></i><span><b>${escHTML(oc?oc.titulo:porOrden[c.orden].nombre)}</b>${
+      oc?`Tiempo ocupado${oc.viaje?` · ${oc.viaje} min de viaje`:""}`
+        :`${escHTML(c.curso)}${lugar?" · "+escHTML(lugar):""}${c.docentes.length?`<br>${escHTML(c.docentes.join(" · "))}`:""}${
+          esChoque(L[i],enChoque)?"<em>⚠ Se superpone</em>":""}`}</span></button>`;
+  }).join("");
+  g.querySelectorAll("[data-i]").forEach(x=>x.onclick=()=>abrirBloque(L[+x.dataset.i],coms));
+}
+/* Lo que en la computadora aparece al pasar el mouse por un bloque. */
+function abrirBloque(p,coms){
+  const juntas=p.oc?[p]:[p,...piezasClase(coms).filter(q=>q.b!==p.b&&sePisan(p,q))];
+  const {b,oc}=p, choca=juntas.some(q=>q!==p&&periodosCompatibles(p.c,q.c));
+  $("#modal").innerHTML=`
+    <button class="cerrar" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+    <h3>${DIAS[b.dia]} ${hm(b.inicio)}–${hm(b.fin)}</h3>
+    ${juntas.length>1?`<div class="sub">${choca?`⚠ ${juntas.length} comisiones a la misma hora`:"A la misma hora, pero en cuatrimestres distintos"}</div>`:""}
+    ${oc?`<div class="det-bloque" style="border-color:${oc.color}"><b>${escHTML(oc.titulo)}</b>
+        Tiempo ocupado · restricción ${oc.duro?"dura":"blanda"}<br>${oc.viaje?`${oc.viaje} min de viaje`:"Sin viaje"}
+        <div class="botones"><button class="btn" data-editar>Editar</button><button class="btn peligro" data-eliminar>Eliminar</button></div></div>`
+    :juntas.map(({b,c})=>`<div class="det-bloque" style="border-color:${colorMateria(c.orden)}"><b>${escHTML(porOrden[c.orden].nombre)}</b>
+        ${c.manual?"":`Comisión ${escHTML(c.curso)} · `}${hm(b.inicio)}–${hm(b.fin)}${c.dictado==="1"||c.dictado==="2"?` · ${c.dictado}.º cuatrimestre`:""}
+        <br>${escHTML(lugarBloque(c,b))||"Aula sin publicar"}
+        <br>${c.docentes.length?escHTML(c.docentes.join(" · ")):"Docentes sin publicar"}
+        <div class="botones"><button class="btn" data-ver-materia="${c.orden}">Ver la materia</button>${c.manual?`<button class="btn" data-editar="${c.mid}">Editar</button>`:""}</div></div>`).join("")}`;
+  $$("#modal [data-ver-materia]").forEach(x=>x.onclick=()=>abrirModal(+x.dataset.verMateria));
+  $$("#modal [data-editar]").forEach(x=>x.onclick=()=>oc?abrirModalOcupado(oc.id):abrirModalManual(+x.dataset.editar));
+  const el=$("#modal [data-eliminar]");
+  if(el) el.onclick=()=>{ cerrarModal(); $(`#listaOcupado [data-oc-del="${oc.id}"]`).click(); };
+  $("#velo").classList.add("abierto");
+}
 
 /* ---- materias de otra regional (comisiones manuales) ---- */
 function renderExternas(){
@@ -2167,7 +2934,7 @@ function abrirModalOcupado(id){
     </section>
     <section><b>Días y horarios</b><div id="ocBloques"></div><button class="btn-mini" id="ocAdd" style="margin-top:4px">+ agregar otro día</button></section>
     <div id="ocError" class="aviso" style="display:none"></div>
-    <div style="display:flex;gap:8px;margin-top:16px"><button class="btn primario" id="ocGuardar">Guardar</button><button class="btn" onclick="cerrarModal()">Cancelar</button></div>`;
+    <div class="pie-modal" style="display:flex;gap:8px;margin-top:16px"><button class="btn primario" id="ocGuardar">Guardar</button><button class="btn" onclick="cerrarModal()">Cancelar</button></div>`;
   const editor=editorBloques("ocBloques",_ocBloques,{conAula:false,maxBloques:12,inicioInicial:9*60,finInicial:18*60,diaInicial:1});
   $("#ocAdd").onclick=()=>{ if(!editor.agregar()) toast("Hasta 12 bloques por actividad"); };
   $$("[data-color]").forEach(b=>b.onclick=()=>{_ocColor=b.dataset.color;$$("[data-color]").forEach(x=>x.classList.toggle("activa",x===b));});
@@ -2262,7 +3029,7 @@ function abrirModalManual(mid){
     <section><b>Días y horarios</b><div id="mBloques"></div>
       <button class="btn-mini" id="mAddBloque" style="margin-top:4px">+ agregar otro día</button></section>
     <div id="mError" class="aviso" style="display:none"></div>
-    <div style="display:flex;gap:8px;margin-top:16px;align-items:center">
+    <div class="pie-modal" style="display:flex;gap:8px;margin-top:16px;align-items:center">
       <button class="btn primario" id="mGuardar">Guardar</button>
       <button class="btn" onclick="cerrarModal()">Cancelar</button>
       ${edit?`<button class="btn peligro" id="mEliminar" style="margin-left:auto">Eliminar</button>`:""}
@@ -2414,7 +3181,8 @@ $("#btnOptimizar").onclick=()=>{
     <h3>Armar horario automáticamente</h3>
     <div class="sub">Compara combinaciones sin choques y pondera avance académico, días, ventanas, horarios y tus restricciones.</div>
     <section><b>Materias a considerar</b>
-      <div style="max-height:170px;overflow:auto;border:1px solid var(--borde);border-radius:8px;padding:6px 10px">
+      <small class="solo-movil" style="color:var(--muted)">📌 Todas las propuestas deben incluir las obligatorias.</small>
+      <div class="sin-tope" style="max-height:170px;overflow:auto;border:1px solid var(--borde);border-radius:8px;padding:6px 10px">
         ${cursables.map(m=>`<div class="sim-op"><input type="checkbox" class="opMat" value="${m.o}" checked>
           <span style="flex:1">${m.nombre} <small style="color:var(--gris)">· ${comsDe(m.o).length} ${plural(comsDe(m.o).length,"comisión","comisiones")}</small></span>
           <label title="Todas las propuestas deben incluirla" style="white-space:nowrap"><input type="checkbox" class="opFija" value="${m.o}"> 📌 obligatoria</label></div>`).join("")}
@@ -2437,7 +3205,7 @@ $("#btnOptimizar").onclick=()=>{
       <div><b>Tope de horas</b><br><input id="opMaxHs" class="nota-input" type="number" min="4" max="40" placeholder="sin tope" style="width:100px"></div>
     </section>
     <div id="optError" class="aviso" style="display:none"></div>
-    <div style="display:flex;gap:8px;margin-top:14px">
+    <div class="pie-modal" style="display:flex;gap:8px;margin-top:14px">
       <button class="btn primario" id="optBuscar">Buscar combinaciones</button>
       <button class="btn" onclick="cerrarModal()">Cancelar</button>
     </div>
@@ -2458,6 +3226,7 @@ $("#btnOptimizar").onclick=()=>{
     for(const o of op.fijadas)if(!ordenes.includes(o)){err.textContent="⚠ Una materia fijada también debe estar seleccionada.";err.style.display="block";return;}
     const {opciones,truncado,nodos,error}=optimizarHorario(ordenes,op);
     const cont=$("#optRes");
+    if(enMovil()) setTimeout(()=>cont.scrollIntoView({block:"start"}));   // aparecen debajo del botón, que está fijo
     if(!opciones.length){ cont.innerHTML=`<div class="aviso">${escHTML(error||"Con esos filtros no encontré ninguna combinación. Probá liberar días, turnos o subir el tope de horas.")}</div>`; return; }
     cont.innerHTML=(truncado?`<div class="aviso" style="margin-bottom:9px">La búsqueda era muy grande y se cortó tras ${nodos.toLocaleString("es-AR")} alternativas: puede haber combinaciones mejores. Probá deseleccionar alguna materia.</div>`:"")
       +`<b style="font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--gris)">
@@ -2477,6 +3246,7 @@ $("#btnOptimizar").onclick=()=>{
       ordenes.forEach(o=>{ if(ST.grilla[o]) delete ST.grilla[o]; });   // limpia lo previo de esas materias
       el.combo.forEach(c=>{ ST.grilla[c.orden]=claveCom(c);
         if(["sin","desaprobada"].includes(est(c.orden))) ST.estados[c.orden]="cursando"; });
+      if(enMovil()){ modoHorario="semana"; scrollTo(0,0); }    // para ver lo que se armó
       guardar(); cerrarModal(); render();
       toast(`Horario aplicado: ${el.cant} materias, ${el.hs} hs semanales`);
     });
@@ -2615,7 +3385,7 @@ $("#btnActualizarHorarios").onclick=()=>{
       ? "Se actualizan solos cada vez que abrís la app con internet."
       : "No se pudieron consultar los horarios en línea: se usan los que vienen con la app."}<br>${detalleOferta()}.</div>
     <section><b>Cargarlos a mano</b>
-      <p style="font-size:13px;margin:4px 0 6px">Solo hace falta si la web muestra algo distinto. Los que cargues vos reemplazan a los oficiales y dejan de actualizarse.</p>
+      <p style="font-size:13px;margin:4px 0 6px">Solo hace falta si la web muestra algo distinto. Los que cargues vos reemplazan a los oficiales y dejan de actualizarse.<span class="solo-movil"> Estos pasos son para una computadora: los navegadores del teléfono no muestran el código fuente.</span></p>
       <ol style="font-size:13px;margin-left:18px;line-height:1.7">
         <li>Abrí <a href="https://horarios.frh.utn.edu.ar/horarios.php?ciclo=${cicloOferta()}" target="_blank" rel="noopener"><b>los horarios ${cicloOferta()}</b></a>. Fijate arriba que esté marcado el ciclo que querés.</li>
         <li>Mostrá el código fuente: <b>Ctrl+U</b> (o clic derecho → “Ver código fuente”).</li>
@@ -2623,7 +3393,7 @@ $("#btnActualizarHorarios").onclick=()=>{
       </ol></section>
     <textarea id="haInput" class="inp-form" style="height:130px;resize:vertical" placeholder="Pegá acá el código fuente de la página…"></textarea>
     <div id="haError" class="aviso" style="display:none"></div>
-    <div style="display:flex;gap:8px;margin-top:14px;align-items:center">
+    <div class="pie-modal" style="display:flex;gap:8px;margin-top:14px;align-items:center">
       <button class="btn primario" id="haProcesar">Procesar</button>
       <button class="btn" onclick="cerrarModal()">Cancelar</button>
       ${ST.horarios?`<button class="btn peligro" id="haReset" style="margin-left:auto">Volver a los oficiales</button>`:""}
@@ -2798,6 +3568,17 @@ function validarSim(){
    aclara cuál es el caso para que no se lea como un hecho. El tiempo ocupado (trabajo, gimnasio) NO entra acá a propósito: el simulador es
    una herramienta académica y esas restricciones pueden no valer dentro de dos años. */
 let simAbiertos=new Set();
+let simVisto=0, simResAbierto=false;   // en el teléfono: el año a la vista y si el resultado está desplegado
+function pintarSelectorSim(anios){
+  $("#simSel").innerHTML=anios.map(({y,n,faltas,entra},ix)=>`<button data-anio="${ix}" aria-pressed="${ix===simVisto}" aria-label="${y}: ${n} ${plural(n,"materia","materias")}${faltas?`, ${faltas} sin cumplir correlativas`:""}${entra?"":", sin horario posible"}">
+      <b>${y}</b><small${faltas||!entra?` class="mal"`:""}>${faltas?`⚠ ${faltas}`:entra?`${n} mat.`:"⚠ horario"}</small></button>`).join("");
+  $$("#simSel button").forEach(b=>b.onclick=()=>{
+    simVisto=+b.dataset.anio; renderSim();
+    $(`#simSel [data-anio="${simVisto}"]`).focus({preventScroll:true});
+    const tapado=$(".caja-anio").getBoundingClientRect().bottom-$("#simAnios").getBoundingClientRect().top;
+    if(tapado>0) scrollBy(0,-tapado);   // el año nuevo se empieza a leer por arriba
+  });
+}
 const TOPE_SIM=20000;
 function puntuarSim(combo){
   const porDia={}, dias=new Set();
@@ -2892,6 +3673,9 @@ function renderSim(){
   // Si una materia planificada ya se aprobó en la realidad, sale del plan: si no,
   // quedaba oculta (el listado no la muestra) pero seguía sumando en el contador.
   ST.sim.anios.forEach(a=>{ a.mats=a.mats.filter(o=>!aprobada(o)); if(!a.coms) a.coms={}; });
+  simVisto=Math.min(simVisto,ST.sim.anios.length-1);
+  $("#vista-simulador").classList.toggle("sin-plan",!ST.sim.anios.some(a=>a.mats.length));
+  const enSelector=[];
   const {resultado,rendir,salvadas,excepcion,apr}=validarSim();
   const umbral=umbralExcepcion();
   const rutaBase=motorActual(ST.estados).analizarRutaCritica(ST.estados);
@@ -2899,7 +3683,7 @@ function renderSim(){
   const asignadas=new Set(ST.sim.anios.flatMap(a=>a.mats));
   ST.sim.anios.forEach((anio,ix)=>{
     const y=anioBase()+ix+1;
-    const el=document.createElement("div"); el.className="panel sim-anio";
+    const el=document.createElement("div"); el.className="panel sim-anio"+(ix===simVisto?" elegido":"");
     const pendientes=MATERIAS.filter(m=>base[m.o]!=="aprobada" && (!asignadas.has(m.o)||anio.mats.includes(m.o)));
     const aCursar=pendientes.filter(m=>!soloDebeFinal(m.o,base));
     const aRendir=pendientes.filter(m=>soloDebeFinal(m.o,base));
@@ -2910,8 +3694,8 @@ function renderSim(){
     // La franja va solo en el primer año con excepción; los siguientes llevan la etiqueta,
     // para que se entienda por qué ahí no aparecen errores de cursada.
     const exc=excepcion[ix], primeraExc=exc.activa&&(ix===0||!excepcion[ix-1].activa);
-    el.innerHTML=`<div class="cab"><b>${y}</b>${exc.activa&&!primeraExc?`<span class="sim-tag-excep" title="Para cursar no se exigen correlativas; para rendir, s\u00ed">con excepci\u00f3n</span>`:""}<span style="margin-left:auto;font-size:12px;color:var(--gris);font-weight:700">${matsCursa.length} para cursar \u00b7 ${hs} hs/sem${matsFinal.length?` \u00b7 ${matsFinal.length} ${plural(matsFinal.length,"final","finales")}`:""}</span>
-      <button class="btn-mini" data-x>\u2715</button></div>${primeraExc?`<div class="sim-excep">\ud83d\udd13 <b>Desde ${y} pod\u00e9s pedir la excepci\u00f3n de correlativas.</b>
+    el.innerHTML=`<div class="cab"><b>${y}</b>${exc.activa&&!primeraExc?`<span class="sim-tag-excep" title="Para cursar no se exigen correlativas; para rendir, s\u00ed">con excepci\u00f3n<span class="solo-movil">: para cursar no se exigen correlativas; para rendir, s\u00ed</span></span>`:""}<span style="margin-left:auto;font-size:12px;color:var(--gris);font-weight:700">${matsCursa.length} para cursar \u00b7 ${hs} hs/sem${matsFinal.length?` \u00b7 ${matsFinal.length} ${plural(matsFinal.length,"final","finales")}`:""}</span>
+      <button class="btn-mini" data-x><span class="solo-ancho">\u2715</span><span class="solo-movil">Quitar a\u00f1o</span></button></div>${primeraExc?`<div class="sim-excep">\ud83d\udd13 <b>Desde ${y} pod\u00e9s pedir la excepci\u00f3n de correlativas.</b>
         Arranc\u00e1s el a\u00f1o con ${fmtHs(exc.pend)} hs c\u00e1tedra por aprobar y el tope de tu carrera es ${umbral}. Para cursar ya no se exigen correlativas; para rendir, s\u00ed.
         <small>Ord. 1549, punto 5.3.1 (texto de la Ord. 1872). El simulador la eval\u00faa al comienzo de cada a\u00f1o: si la alcanz\u00e1s a mitad de a\u00f1o, para el 2.\u00ba cuatrimestre, no la ve.</small></div>`:""}<div class="sim-lista"></div>`;
     el.querySelector("[data-x]").onclick=()=>{ ST.sim.anios.splice(ix,1); simAbiertos.delete(ix); guardar(); renderSim(); };
@@ -2925,13 +3709,14 @@ function renderSim(){
       const op=document.createElement("label");
       const p=rutaBase.profundidades.get(m.o),demora=sel&&Number.isFinite(p)&&ix>p;
       op.className="sim-op"+(errores||errRendir?" invalida":"")+(demora?" demora":"");
+      op.dataset.sim=ix+"-"+m.o;
       op.innerHTML=`<input type="checkbox" ${sel?"checked":""}>
         <span><span class="nom-sim">${m.electiva?"\u2b50 ":""}${escHTML(m.nombre)}</span>
         ${errores?`<span class="err">Falta: ${escHTML(errores.join(", "))}</span>`:""}${errRendir?`<span class="err">La pod\u00e9s cursar con excepci\u00f3n, pero el final no lo rend\u00eds hasta aprobar ${escHTML(listaCorta(errRendir))}.</span>`:""}${salva?`<span class="salva">Sin excepci\u00f3n te faltar\u00eda: ${escHTML(salva.join(", "))}</span>`:""}${demora?`<span class="err" style="color:#9a6a00">Podr\u00edas cursarla antes seg\u00fan sus correlativas.</span>`:""}</span>`;
       op.querySelector("input").onchange=ev=>{
         if (ev.target.checked) anio.mats.push(m.o);
         else { anio.mats=anio.mats.filter(x=>x!==m.o); delete anio.coms[m.o]; }
-        ST.sim.anios[ix]=anio; guardar(); renderSim();
+        ST.sim.anios[ix]=anio; guardar(); sinCorrer(renderSim,`[data-sim="${ix}-${m.o}"]`);
       };
       lista.appendChild(op);
     };
@@ -2943,8 +3728,11 @@ function renderSim(){
       aRendir.forEach(m=>fila(m,"f"));
     }
     // ---- mini horario, plegado
+    cont.appendChild(el);   // antes de dibujarlo: en el teléfono la semana mide su ancho real
+    let entra=true;
     if(matsCursa.length){
       const {combo,sinHorario}=combinarSim(matsCursa, anio.coms);
+      entra=!!combo;
       const abierto=simAbiertos.has(ix);
       const estado=combo
         ? `<span class="estado bien">entra sin choques</span>`
@@ -2955,28 +3743,33 @@ function renderSim(){
         <div class="sim-hor" ${abierto?"":"hidden"}></div>`;
       el.appendChild(cuerpo.firstElementChild);
       const caja=cuerpo.lastElementChild; el.appendChild(caja);
-      if(abierto) pintarHorarioSim(caja, ix, anio, matsCursa, combo, sinHorario);
+      if(abierto&&(ix===simVisto||!enMovil())) pintarHorarioSim(caja, ix, anio, matsCursa, combo, sinHorario);
       el.querySelector(`[data-hor="${ix}"]`).onclick=()=>{
         if(simAbiertos.has(ix)) simAbiertos.delete(ix); else simAbiertos.add(ix);
         renderSim();
       };
     }
-    cont.appendChild(el);
+    // Con los otros años ocultos, el selector tiene que decir en cuál hay algo para revisar.
+    enSelector.push({y, n:anio.mats.length, entra, faltas:Object.keys(resultado[ix]).length+Object.keys(rendir[ix]).length});
   });
+  pintarSelectorSim(enSelector);
   // resumen
   const errsTot=[...resultado,...rendir].reduce((t,e)=>t+Object.keys(e).length,0);
   const oblig=MATERIAS.filter(m=>!m.electiva);
   const aprFinal=oblig.filter(m=>apr.has(m.o)).length;
   const hsElec=MATERIAS.filter(m=>m.electiva&&apr.has(m.o)).reduce((t,m)=>t+hsElectiva(m),0);
   const faltanMat=oblig.length-aprFinal, faltanElec=ELECTIVAS_HS?Math.max(0,ELECTIVAS_HS-hsElec):0;
-  let msg;
-  if (errsTot) msg=`<b style="color:var(--rojo)">\u26a0 Hay ${errsTot} materia(s) asignadas sin cumplir correlativas.</b> Revis\u00e1 las marcadas en rojo.`;
+  let msg, corto;   // `corto` es el renglón que en el teléfono queda siempre a la vista
+  if (errsTot) corto=`<span class="mal">\u26a0 ${errsTot} ${plural(errsTot,"materia","materias")} sin cumplir correlativas</span>`, msg=`<b style="color:var(--rojo)">\u26a0 Hay ${errsTot} materia(s) asignadas sin cumplir correlativas.</b> Revis\u00e1 las marcadas en rojo.`;
   else if (!faltanMat && !faltanElec){
     const ultimo=anioBase()+ST.sim.anios.length;
     const cierre=INTEGRADORA&&porOrden[INTEGRADORA] ? porOrden[INTEGRADORA].nombre.replace(/\s*\(Int\.?\)\s*/i,"") : null;
+    corto=`\ud83c\udf93 Termin\u00e1s de cursar en ${ultimo}`;
     msg=`<b style="color:var(--verde-txt)">\ud83c\udf93 Con este plan termin\u00e1s de cursar y aprobar todo en ${ultimo}.</b>`
       + (cierre?`<br><small>Restan ${cierre} rendida (exige todo aprobado) y la Pr\u00e1ctica Profesional Supervisada para el t\u00edtulo.</small>`:"");
-  } else msg=`Con lo asignado te quedar\u00edan <b>${faltanMat} obligatorias</b>${faltanElec?` y <b>${faltanElec} hs de electivas</b>`:""} sin aprobar. Agreg\u00e1 a\u00f1os o materias.`;
+  } else corto=`${faltanMat===1||!faltanMat&&faltanElec===1?"Queda":"Quedan"} `
+      +[faltanMat&&`${faltanMat} ${plural(faltanMat,"obligatoria","obligatorias")}`,faltanElec&&`${fmtHs(faltanElec)} hs de electivas`].filter(Boolean).join(" y "),
+    msg=`Con lo asignado te quedar\u00edan <b>${faltanMat} obligatorias</b>${faltanElec?` y <b>${faltanElec} hs de electivas</b>`:""} sin aprobar. Agreg\u00e1 a\u00f1os o materias.`;
   const minimo=Number.isFinite(rutaBase.escalones)?`${rutaBase.escalones} ${plural(rutaBase.escalones,"escal\u00f3n","escalones")}`:"error en correlativas";
   let lineaExc="";
   if(umbral!=null){
@@ -2985,17 +3778,22 @@ function renderSim(){
       ? `\ud83d\udd13 Con este plan lleg\u00e1s a la excepci\u00f3n de correlativas en ${anioBase()+ixE+1}.`
       : `Con este plan no lleg\u00e1s a la excepci\u00f3n de correlativas: ${anioBase()+excepcion.length} arranca con ${fmtHs(ult.pend)} hs por aprobar y se habilita con ${umbral} o menos.`)+`</span>`;
   }
-  $("#simRes").innerHTML=`<b>Tu plan: ${ST.sim.anios.length} a\u00f1o${ST.sim.anios.length!==1?"s":""} \u00b7 M\u00ednimo te\u00f3rico: ${minimo}</b><br><br>${msg}${lineaExc}`;
+  $("#simRes").innerHTML=`<button class="solo-movil sim-tog" aria-expanded="${simResAbierto}"><span>${corto}</span></button><div class="sim-det"><b>Tu plan: ${ST.sim.anios.length} a\u00f1o${ST.sim.anios.length!==1?"s":""} \u00b7 M\u00ednimo te\u00f3rico: ${minimo}</b><br><br>${msg}${lineaExc}</div>`;
+  $("#simRes").classList.toggle("abierto",simResAbierto);
+  $(".sim-tog").onclick=e=>{ simResAbierto=$("#simRes").classList.toggle("abierto"); e.currentTarget.setAttribute("aria-expanded",simResAbierto); };
 }
 
 function pintarHorarioSim(caja, ix, anio, matsCursa, combo, sinHorario){
   const hayFijadas=Object.keys(anio.coms||{}).length>0;
   const anioSim=anioBase()+ix+1;
+  // En el teléfono es la misma semana de «Horario»: nombres abreviados y bloques que se tocan.
+  let enGrilla=combo;
+  const grilla=coms=>enMovil()?`<div class="grilla"></div>`:miniGrillaHTML(coms);
   let html=`<div class="aclara">${usaHorariosPropios() ? "Con los horarios que cargaste vos."
     : +cicloOferta()===anioSim ? `Con los horarios ${cicloOferta()}${ofertaTentativa()?" tentativos: pueden cambiar y todav\u00eda faltan materias":""}.`
     : `Con la oferta de ${cicloOferta()}, que es la \u00faltima publicada: los horarios de ${anioSim} todav\u00eda no salieron.`}</div>`;
   if(combo){
-    html+=miniGrillaHTML(combo);
+    html+=grilla(combo);
     html+=`<div class="sim-coms">`+combo.slice().sort((a,b)=>porOrden[a.orden].nombre.localeCompare(porOrden[b.orden].nombre,"es")).map(c=>{
       const opciones=comsDe(c.orden);
       const fijada=anio.coms[c.orden]===claveCom(c);
@@ -3012,20 +3810,23 @@ function pintarHorarioSim(caja, ix, anio, matsCursa, combo, sinHorario){
       +(culpas.length?` Sacando ${culpas.map(o=>escHTML(porOrden[o].nombre)).join(" o ")}, el resto entra.`:"")+`</div>`;
     if(culpas.length){
       const {combo:parcial}=combinarSim(matsCursa.filter(o=>o!==culpas[0]), anio.coms);
-      if(parcial) html+=`<div class="aclara" style="margin-top:8px">As\u00ed quedar\u00eda sin ${escHTML(porOrden[culpas[0]].nombre)}:</div>`+miniGrillaHTML(parcial);
+      enGrilla=parcial;
+      if(parcial) html+=`<div class="aclara" style="margin-top:8px">As\u00ed quedar\u00eda sin ${escHTML(porOrden[culpas[0]].nombre)}:</div>`+grilla(parcial);
     }
     if(hayFijadas) html+=`<div style="margin-top:7px"><button class="btn-mini" data-auto="${ix}">volver a autom\u00e1tico</button><small style="color:var(--gris);margin-left:6px">ten\u00e9s comisiones fijadas a mano</small></div>`;
   }
   if(sinHorario.length)
     html+=`<div class="sim-sinhor">Sin horario conocido en la oferta actual: <b>${sinHorario.map(o=>escHTML(porOrden[o].nombre)).join(", ")}</b>. No se pueden ubicar en la grilla.</div>`;
   caja.innerHTML=html;
+  const g=enMovil()&&caja.querySelector(".grilla");
+  if(g) semanaMovil(piezasClase(enGrilla),enGrilla,new Set(),g,30);
   caja.querySelectorAll("[data-com-o]").forEach(s=>s.onchange=()=>{
     anio.coms[+s.dataset.comO]=s.value; ST.sim.anios[ix]=anio; guardar(); renderSim();
   });
   const ba=caja.querySelector("[data-auto]");
   if(ba) ba.onclick=()=>{ anio.coms={}; ST.sim.anios[ix]=anio; guardar(); renderSim(); };
 }
-$("#btnAgregarAnio").onclick=()=>{ ST.sim.anios.push({mats:[],coms:{}}); guardar(); renderSim(); };
+$("#btnAgregarAnio").onclick=()=>{ ST.sim.anios.push({mats:[],coms:{}}); simVisto=ST.sim.anios.length-1; guardar(); renderSim(); };
 $("#chkAsumir").onchange=e=>{ ST.sim.asumir=e.target.checked; guardar(); renderSim(); };
 
 /* ================= AVANCE ================= */
@@ -3062,7 +3863,7 @@ function renderAvance(){
   $("#tilesAvance").innerHTML=`
     <div class="tile"><b>${nAprob}/${oblig.length}</b><span>obligatorias aprobadas</span><div class="mini-borde" style="background:linear-gradient(90deg,var(--verde) ${100*nAprob/oblig.length}%,var(--track) 0)"></div></div>
     <div class="tile"><b>${Math.round(100*hsAprob/hsTot)}%</b><span>de la carga horaria</span><div class="mini-borde" style="background:linear-gradient(90deg,var(--acento) ${100*hsAprob/hsTot}%,var(--track) 0)"></div></div>
-    <div class="tile" title="Promedio de las notas de finales aprobados${totApl?". «c/aplazos» cuenta cada aplazo como un 2.":""}"><b>${promTxt}</b><span>promedio · ${promSub}</span><div class="mini-borde" style="background:var(--verde)"></div></div>
+    <div class="tile" title="Promedio de las notas de finales aprobados${totApl?". «c/aplazos» cuenta cada aplazo como un 2.":""}"><b>${promTxt}</b><span>promedio · ${promSub}${totApl?`<span class="solo-movil">: cada aplazo cuenta como un 2</span>`:""}</span><div class="mini-borde" style="background:var(--verde)"></div></div>
     <div class="tile"><b>${nReg}</b><span>finales pendientes</span><div class="mini-borde" style="background:var(--ambar)"></div></div>
     <div class="tile"><b>${nCur}</b><span>cursando ahora</span><div class="mini-borde" style="background:var(--cyan)"></div></div>
     ${ELECTIVAS_HS?`<div class="tile"><b>${electivasHs()}/${ELECTIVAS_HS}</b><span>hs de electivas</span><div class="mini-borde" style="background:linear-gradient(90deg,var(--magenta) ${100*electivasHs()/ELECTIVAS_HS}%,var(--track) 0)"></div></div>`:""}`;
@@ -3199,9 +4000,13 @@ function renderBanner(){
   const detalle = habil.length
     ? `Tenés <b>${habil.length}</b> final${habil.length>1?"es":""} habilitado${habil.length>1?"s":""}: ${habil.map(x=>x.nombre).join(", ")}.`
     : `Todavía no tenés finales habilitados según tu estado cargado.`;
+  // en el teléfono los nombres van plegados: con ocho finales el aviso tapaba media pantalla
+  const plegado = enMovil()&&habil.length
+    ? `<span class="txt">${cuando}</span><details><summary>Tenés <b style="display:inline;padding:0">${habil.length}</b> ${plural(habil.length,"final habilitado","finales habilitados")}</summary><p>${habil.map(x=>x.nombre).join(", ")}.</p></details>`
+    : `<span class="txt">${cuando} ${detalle}</span>`;
   cont.innerHTML=`<div class="banner ${urgente?"urgente":""}">
     <b>📌 Mesa ${m.nombre}</b>
-    <span class="txt">${cuando} ${detalle}</span>
+    ${plegado}
     <button title="Ocultar este aviso" data-cerrar>✕</button></div>`;
   cont.querySelector("[data-cerrar]").onclick=()=>{
     try{ localStorage.setItem(CLAVE_BANNER, m.nombre+"|"+m.insc); }catch(e){}
@@ -3320,6 +4125,8 @@ function burbujaHTML(e){
    Los botones se SUMAN: cada uno agrega su grupo a lo que se ve. Las claves son números
    de orden, más "final" para el botón que junta los finales de cualquier materia. */
 let filtroAg = new Set();
+/* Plegado en el teléfono. También es estado de pantalla: en la computadora no cambia nada. */
+let filtroAbierto=false, pasadosAbiertos=false;
 const pasaFiltroAg = e => !filtroAg.size || filtroAg.has(e.o) || (filtroAg.has("final") && e.tipo==="final");
 const pendienteEx = e => e.fecha ? diasHasta(e.fecha)>=0 : e.nota==null && !e.resultado;
 /* Un botón por materia en cursada, aunque no tenga nada anotado: el cero avisa que te
@@ -3338,9 +4145,13 @@ function renderFiltroAgenda(){
   // Lo que ya no tiene botón (una materia que dejó la cursada, los finales cuando no queda
   // ninguno pendiente) sale solo del filtro: si no, filtraría por algo que no se ve.
   for(const k of [...filtroAg]) if(!bs.some(b=>b.k===k)) filtroAg.delete(k);
+  $("#vista-agenda").classList.toggle("sin-filtro",!bs.length);
+  $("#vista-agenda").classList.toggle("sin-examenes",!(ST.examenes||[]).some(Boolean));
   if(!bs.length){ cont.innerHTML=""; return; }
   const todos=(ST.examenes||[]).filter(Boolean);
-  cont.innerHTML=`<div class="filtro-ag" role="group" aria-label="Filtrar la agenda por materia">
+  cont.classList.toggle("abierto",filtroAbierto);
+  cont.innerHTML=`<button class="solo-movil filtro-tog${filtroAg.size?" activo":""}" aria-expanded="${filtroAbierto}">${filtroAg.size?`Filtro · ${filtroAg.size}`:"Filtrar"}</button>
+    <div class="filtro-ag" role="group" aria-label="Filtrar la agenda por materia">
       <button data-fil="" class="${filtroAg.size?"":"activo"}" aria-pressed="${!filtroAg.size}">Todas</button>
       ${bs.map(b=>`<button data-fil="${b.k}" class="${filtroAg.has(b.k)?"activo":""}${b.k==="final"?" fin":""}"
         aria-pressed="${filtroAg.has(b.k)}">${escHTML(b.txt)}<small>· ${b.n}</small></button>`).join("")}
@@ -3353,6 +4164,12 @@ function renderFiltroAgenda(){
     else if(filtroAg.has(k)) filtroAg.delete(k); else filtroAg.add(k);
     renderAgenda();
   });
+  $(".filtro-tog").onclick=e=>{ filtroAbierto=cont.classList.toggle("abierto"); e.currentTarget.setAttribute("aria-expanded",filtroAbierto); };
+}
+function abrirPasados(si){
+  pasadosAbiertos=si;
+  const p=$(".ag-pas"); if(!p) return;
+  p.classList.toggle("abierta",si); $(".ag-tog").setAttribute("aria-expanded",si);
 }
 function renderAgenda(){
   renderFiltroAgenda();
@@ -3365,15 +4182,17 @@ function renderAgenda(){
   cont.innerHTML = fut.length
     ? `<div class="burbujas">${fut.map(burbujaHTML).join("")}</div>`
     : filtroAg.size ? `<div class="vacio">No hay exámenes próximos de lo que filtraste.</div>`
-    : `<div class="vacio">No tenés exámenes anotados. Agregá tu próximo parcial con el botón de arriba.</div>`;
+    : `<div class="vacio">No tenés exámenes anotados. Agregá tu próximo parcial con ${enMovil()?"«Agregar examen»":"el botón de arriba"}.</div>`;
   // Tercer bloque: las instancias sin fecha. Antes no aparecían en ningún lado y, como el
   // modal solo se abre desde una burbuja, no había forma de editarlas ni de eliminarlas.
   const sinFecha=(ST.examenes||[]).filter(e=>e&&!e.fecha&&pasaFiltroAg(e)).sort((a,b)=>a.id-b.id);
   $("#examenesPasados").innerHTML =
-      (pas.length?`<h3 style="margin:22px 0 10px">Ya pasaron</h3><div class="burbujas">${pas.map(burbujaHTML).join("")}</div>`:"")
-    + (sinFecha.length?`<h3 style="margin:22px 0 10px">Sin fecha</h3>
+      (pas.length?`<div class="ag-pas"><h3 style="margin:22px 0 10px"><span class="solo-ancho">Ya pasaron</span><button class="solo-movil ag-tog">Ya pasaron · ${pas.length}</button></h3><div class="burbujas">${pas.map(burbujaHTML).join("")}</div></div>`:"")
+    + (sinFecha.length?`<div class="ag-sin"><h3 style="margin:22px 0 10px">Sin fecha</h3>
         <p style="margin:-4px 0 10px;color:var(--muted);font-size:12.5px">Instancias cargadas desde el panel de la materia. Ponéles fecha si querés verlas en la agenda y en el calendario.</p>
-        <div class="burbujas">${sinFecha.map(burbujaHTML).join("")}</div>`:"");
+        <div class="burbujas">${sinFecha.map(burbujaHTML).join("")}</div></div>`:"");
+  abrirPasados(pasadosAbiertos);
+  if(pas.length) $(".ag-tog").onclick=()=>abrirPasados(!pasadosAbiertos);
   $$("#vista-agenda [data-ck-tog]").forEach(b=>b.onclick=()=>{
     const id=+b.dataset.ckTog;
     if(ckAbiertas.has(id)) ckAbiertas.delete(id); else ckAbiertas.add(id);
@@ -3533,7 +4352,7 @@ function renderHoy(){
   $("#hoyPendientes").insertAdjacentHTML("beforeend", riesgoHTML(true));
   $$("[data-hoy-res]").forEach(b=>b.onclick=()=>guardarResultadoExamen(+b.dataset.id,b.dataset.hoyRes));
   cablearRiesgo();
-  const mas=$("#hoyMasPend");if(mas)mas.onclick=()=>{irAVista("agenda");render();};
+  const mas=$("#hoyMasPend");if(mas)mas.onclick=()=>{pasadosAbiertos=true;irAVista("agenda");render();if(enMovil())$(".ag-pas")?.scrollIntoView();};
   if(vista==="hoy")_tHoy=setInterval(()=>{if(vista==="hoy")renderHoy();else{clearInterval(_tHoy);_tHoy=null;}},60000);
 }
 /* ---------- F5 · panel transversal de riesgo ----------
@@ -3600,7 +4419,7 @@ function renderCalendario(){
   const a=calAncla.getFullYear(), m=calAncla.getMonth();
   const nMes=examenesDelMes();
   $("#calMes").textContent=`${MESES_LARGO[m]} ${a}`;
-  $("#calToggle").textContent=`📅 ${MESES_LARGO[m][0].toUpperCase()+MESES_LARGO[m].slice(1)}`
+  $("#calToggle").textContent=enMovil()?"Calendario":`📅 ${MESES_LARGO[m][0].toUpperCase()+MESES_LARGO[m].slice(1)}`
     +` · ${nMes} evento${nMes===1?"":"s"}`;
 
   const dias=new Date(a,m+1,0).getDate();
@@ -3675,12 +4494,13 @@ function clicEnDia(f){
     $$(".burbuja.destacada").forEach(b=>b.classList.remove("destacada"));
     const primera=$(`.burbuja[data-id="${exs[0].id}"]`);
     if(primera){
+      if(primera.closest(".ag-pas")) abrirPasados(true);   // plegada no se podría mostrar
       exs.forEach(e=>{ const b=$(`.burbuja[data-id="${e.id}"]`); if(b) b.classList.add("destacada"); });
       primera.scrollIntoView({behavior:"smooth", block:"center"});
     }
   } else if(!hayAlgo(f)){
     abrirModalExamen(undefined, f);
-  }
+  } else if(enMovil()) $("#calDetalle").scrollIntoView({block:"nearest"});   // que no quede detrás del botón flotante
 }
 
 function moverCal(n){
@@ -3871,7 +4691,7 @@ function abrirModalExamen(id, fechaSugerida){
       <textarea id="exNotas" class="inp-form" maxlength="600" style="height:88px;resize:vertical"
         placeholder="Qué entra, qué llevar, en qué aula…">${e?escHTML(e.notas||""):""}</textarea></section>
     <div id="exError" class="aviso" style="display:none"></div>
-    <div style="display:flex;gap:8px;margin-top:14px;align-items:center">
+    <div class="pie-modal" style="display:flex;gap:8px;margin-top:14px;align-items:center">
       <button class="btn primario" id="exGuardar">Guardar</button>
       <button class="btn" onclick="cerrarModal()">Cancelar</button>
       ${e?`<button class="btn peligro" id="exEliminar" style="margin-left:auto">Eliminar</button>`:""}
@@ -3943,13 +4763,23 @@ const COL_OSCURO={sin:{f:"#22333c",s:"#445e6b",t:"#a9c0cc"},cursando:{f:"#0b3a47
 const colEst = k => (temaActual()==="oscuro"?COL_OSCURO:COL_CLARO)[k];
 function ancestros(o,acc){ acc=acc||new Set(); const c=CORR[o]; if(!c) return acc;
   for(const x of [...c.c,...c.a]) if(!acc.has(x)){ acc.add(x); ancestros(x,acc); } return acc; }
+/* La materia marcada en el teléfono, donde no hay mouse: el primer toque resalta y el detalle
+   se abre desde la ficha de abajo. Es estado de pantalla, no se guarda. */
+let mapaSel=null;
+// Reparte un texto en renglones que entren en `ancho`, sin partir palabras.
+const enRenglones = (texto,ancho) => texto.split(" ").reduce((L,p)=>{
+  const junto=L.length?L[L.length-1]+" "+p:p;
+  return L.length&&_regla.measureText(junto).width<=ancho?[...L.slice(0,-1),junto]:[...L,p];
+},[]);
 function renderMapa(){
   $("#mapaLeyenda").innerHTML=Object.entries({aprobada:"Aprobada",regular:"Regularizada",cursando:"Cursando",sin:"Sin cursar",desaprobada:"Desaprobada"})
     .map(([k,t])=>`<span class="leyenda-it"><i style="background:${colEst(k).f};border-color:${colEst(k).s}"></i>${t}</span>`).join("")
     +`<span class="leyenda-it" style="margin-left:8px"><svg width="20" height="10"><line x1="0" y1="5" x2="20" y2="5" stroke="#c8d5db" stroke-width="1.3"/></svg>correlativa de cursada</span>`
     +`<span class="leyenda-it"><svg width="20" height="10"><line x1="0" y1="5" x2="20" y2="5" stroke="#c8d5db" stroke-width="1.3" stroke-dasharray="3 3"/></svg>debe estar aprobada</span>`;
   const oblig=MATERIAS.filter(m=>!m.electiva);
-  const COLW=190, NODW=150, NODH=34, GY=44, PADX=20, PADY=16;
+  const mv=enMovil();   // en el teléfono las cajas son más altas: se tocan mejor y entra el nombre entero
+  const COLW=mv?178:190, NODW=mv?154:150, NODH=mv?46:34, GY=mv?54:44, PADX=mv?14:20, PADY=16;
+  if(mv) _regla.font=`700 11.5px "Public Sans","Segoe UI",system-ui,sans-serif`;
   const porNivel={}; oblig.forEach(m=>(porNivel[m.nivel]=porNivel[m.nivel]||[]).push(m));
   const pos={}; let maxRows=0;
   // una columna por nivel del plan: hay carreras con menos de cinco
@@ -3967,22 +4797,45 @@ function renderMapa(){
     nodes+=`<g class="gnode" data-o="${m.o}" transform="translate(${p.x},${p.y})">
       <title>${m.nombre} — ${ESTADOS[est(m.o)].txt}</title>
       <rect width="${NODW}" height="${NODH}" rx="8" fill="${col.f}" stroke="${col.s}"/>
-      <text class="gorden" x="7" y="14" fill="${col.t}">${m.o}</text>
-      <text x="7" y="25" fill="${col.t}">${nombre}</text></g>`; }
+      ${mv?enRenglones(`${m.o} ${m.nombre}`,NODW-16).map((r,i,L)=>`<text x="8" y="${NODH/2+4+(i-(L.length-1)/2)*13}" fill="${col.t}">${
+          i?escHTML(r):`<tspan class="gorden">${m.o}</tspan>${escHTML(r.slice(String(m.o).length))}`}</text>`).join("")
+      :`<text class="gorden" x="7" y="14" fill="${col.t}">${m.o}</text>
+      <text x="7" y="25" fill="${col.t}">${nombre}</text>`}</g>`; }
   const svg=`<svg viewBox="0 0 ${W2} ${Hh}" width="${W2}" height="${Hh}" xmlns="http://www.w3.org/2000/svg">
     ${cabs}${edges}${nodes}</svg>`;
   const cont=$("#mapaCont"); cont.innerHTML=svg;
   const S=cont.querySelector("svg");
+  const resaltar=o=>{
+    const anc=ancestros(o); anc.add(o);
+    S.classList.add("atenuado");
+    S.querySelectorAll(".gnode").forEach(n=>n.classList.toggle("hl",anc.has(+n.dataset.o)));
+    S.querySelectorAll(".gedge").forEach(e=>e.classList.toggle("hl",anc.has(+e.dataset.a)&&anc.has(+e.dataset.b)));
+  };
+  const soltar=()=>{ S.classList.remove("atenuado"); S.querySelectorAll(".hl").forEach(n=>n.classList.remove("hl")); };
+  if(mv){
+    const marcar=o=>{
+      mapaSel=o;
+      if(o==null) soltar(); else resaltar(o);
+      const antes=o==null?[]:[...ancestros(o)].sort((a,b)=>a-b).map(x=>porOrden[x].nombre);
+      $("#mapaFicha").innerHTML=o==null?"":`<span><b>${escHTML(porOrden[o].nombre)}</b>${ESTADOS[est(o)].txt}. ${
+        antes.length?`Necesitás antes: ${escHTML(listaCorta(antes))}.`:"No necesita ninguna materia antes."}</span>
+        <button class="btn primario" data-ver-mapa>Ver detalle</button>`;
+      document.documentElement.style.setProperty("--ficha",$("#mapaFicha").offsetHeight+"px");   // su alto depende de cuántas necesite
+      const ver=$("[data-ver-mapa]"); if(ver) ver.onclick=()=>abrirModal(o);
+    };
+    S.onclick=e=>{
+      const g=e.target.closest(".gnode"), o=g?+g.dataset.o:null;
+      marcar(o===mapaSel?null:o);
+      if(g) g.scrollIntoView({block:"nearest",inline:"nearest"});   // que no quede detrás de la ficha
+    };
+    marcar(mapaSel);
+    return;
+  }
   S.querySelectorAll(".gnode").forEach(g=>{
     const o=+g.dataset.o;
     g.onclick=()=>abrirModal(o);
-    g.onmouseenter=()=>{
-      const anc=ancestros(o); anc.add(o);
-      S.classList.add("atenuado");
-      S.querySelectorAll(".gnode").forEach(n=>n.classList.toggle("hl",anc.has(+n.dataset.o)));
-      S.querySelectorAll(".gedge").forEach(e=>e.classList.toggle("hl",anc.has(+e.dataset.a)&&anc.has(+e.dataset.b)));
-    };
-    g.onmouseleave=()=>{ S.classList.remove("atenuado"); S.querySelectorAll(".hl").forEach(n=>n.classList.remove("hl")); };
+    g.onmouseenter=()=>resaltar(o);
+    g.onmouseleave=soltar;
   });
 }
 
@@ -4288,12 +5141,14 @@ function preguntarConflicto(local, remoto, disp){
   const f=s=>s?new Date(s).toLocaleString("es-AR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"—";
   return new Promise(res=>{
     $("#modal").innerHTML=`
+      <button class="cerrar solo-movil" id="cfCerrar" aria-label="Cerrar">✕</button>
       <h3>¿Qué versión conservamos?</h3>
       <div class="sub">Hay datos en la nube más nuevos que los de este dispositivo.</div>
-      <div class="aviso">Elegí con cuidado: la versión que descartes se pierde. Si dudás, cerrá esto y usá «⬇ Exportar» para guardar una copia antes.</div>
+      <div class="aviso">Elegí con cuidado: la versión que descartes se pierde. Si dudás, cerrá esto y usá «⬇ Exportar»<span class="solo-movil"> (en «Más»)</span> para guardar una copia antes.</div>
       <section><b>En la nube</b><div style="font-size:13px">Guardado el ${f(remoto)}${disp?` desde ${disp}`:""}</div></section>
-      <section><b>En este dispositivo</b><div style="font-size:13px">Guardado el ${f(local)}</div></section>
-      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <section><b>En este dispositivo</b><div style="font-size:13px">Guardado el ${f(local)}</div>
+        <small class="solo-movil" style="color:var(--muted)">Si cerrás esta ventana, queda la de este dispositivo.</small></section>
+      <div class="pie-modal" style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
         <button class="btn primario" id="cfNube">Usar la de la nube</button>
         <button class="btn" id="cfLocal">Conservar la de este dispositivo</button>
       </div>`;
@@ -4307,6 +5162,7 @@ function preguntarConflicto(local, remoto, disp){
       $("#velo").removeEventListener("click",porElFondo); cerrarModal(); res(v); };
     $("#cfNube").onclick=()=>cerrar(true);
     $("#cfLocal").onclick=()=>cerrar(false);
+    $("#cfCerrar").onclick=()=>cerrar(false);
     $("#velo").addEventListener("click",porElFondo);
     $("#velo").classList.add("abierto");
   });
@@ -4344,7 +5200,7 @@ function abrirModalSync(){
       <div class="aviso">Esto funciona en la versión publicada en internet, no abriendo el archivo suelto.
       Pedile a quien te pasó la app el enlace, o publicala vos siguiendo <b>COMO-PUBLICAR.md</b>.</div>
       <p style="font-size:13px;margin-top:10px;color:var(--muted)">Mientras tanto podés mover tus datos con
-      <b>⬇ Exportar</b> y <b>⬆ Importar</b>.</p>`;
+      <b>⬇ Exportar</b> y <b>⬆ Importar</b><span class="solo-movil"> (en «Más»)</span>.</p>`;
     $("#velo").classList.add("abierto"); return;
   }
   if (usuario){
