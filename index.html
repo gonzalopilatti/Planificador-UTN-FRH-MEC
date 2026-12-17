@@ -561,14 +561,20 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
   footer{margin-top:20px;padding:0 16px calc(var(--barra) + var(--seg-abajo) + var(--flotante,0px) + 16px)}
   .layout-grilla>*{min-width:0}
 
-  /* Cabecera: una línea con la carrera, que se va al bajar. Queda azul porque en un iPhone
+  /* Cabecera: logo, nombre de la app y carrera. Se va al bajar. Queda azul porque en un iPhone
      con la app instalada el reloj se dibuja en blanco encima de la página; header::before
      mantiene esa franja azul aunque la cabecera ya no se vea. */
   header{position:static;background:var(--marca);box-shadow:none;padding-top:var(--seg-arriba)}
   header::before{content:"";position:fixed;z-index:70;top:0;left:0;right:0;height:var(--seg-arriba);background:var(--marca)}
-  .head-int{height:44px;padding:0 16px;flex-wrap:nowrap}
-  .head-tit h1{font-size:15px;font-weight:700;color:#fff}
-  .logo-marca,.head-acc,#subCarrera,header .franja{display:none}
+  .head-int{min-height:56px;padding:6px 16px;gap:12px;flex-wrap:nowrap}
+  /* El logo cede ancho en los teléfonos chicos para que el nombre entre en un renglón. No ocultarlo:
+     el del ingreso toma de este los colores de las barras, y sin él queda incompleto. */
+  .logo-marca svg{width:min(100vw - 230px,145px);height:auto}
+  .logo-marca svg .st0,.logo-marca svg .st1{fill:#fff}
+  .head-tit{min-width:0;border-left:1px solid rgba(255,255,255,.3);padding-left:12px}
+  .head-tit h1{font-size:14px;font-weight:700;color:#fff}
+  #subCarrera{display:block;font-size:12px;color:rgba(255,255,255,.85)}
+  .head-acc,header .franja{display:none}
 
   /* Barra inferior: son las mismas pestañas, cambiadas de lugar. */
   nav{position:fixed;z-index:60;left:0;right:0;bottom:0;background:var(--blanco);border-top:1px solid var(--borde);
@@ -955,7 +961,8 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
 /* Teléfono acostado: lo que falta es alto. */
 @media(max-width:860px) and (max-height:480px){
   :root{--barra:46px}
-  .head-int{height:36px}
+  .head-int{min-height:40px;padding:4px 16px}
+  .head-tit{display:flex;align-items:baseline;gap:10px}
   nav .nav-int button{flex-direction:row;gap:7px;font-size:12px}
   .nav-int .badge{position:static;margin-left:-2px}
   .caja-anio{position:static}
@@ -1163,7 +1170,7 @@ footer{margin-top:40px;text-align:center;color:var(--gris);font-size:11.5px;line
 <footer>
   Datos: <span id="pieFuente"></span> + horarios oficiales FRH (horarios.frh.utn.edu.ar).<br>
   Herramienta oficial de ayuda a la planificación: confirmá siempre inscripciones y correlatividades en Autogestión.<br>
-  <span id="pieVersion" style="opacity:.75">Versión 2026.20261217.82871eae</span>
+  <span id="pieVersion" style="opacity:.75">Versión 2026.20261217.d62ad794</span>
 </footer>
 <div id="pantallaCarrera">
   <div class="login-izq">
@@ -1766,8 +1773,8 @@ function carreraGuardada(){
 const cortoDe = n => n.replace(/^Ingenier[íi]a\s+(en\s+)?/i,"");
 function aplicarTextosCarrera(){
   document.title = `Planificador Académico — ${CARRERA.nombre} · UTN Haedo`;
-  // En el teléfono la cabecera es una sola línea: queda nada más que la carrera.
-  $("#h1Carrera").textContent = (enMovil()?"":"Planificador Académico — ")+CARRERA.nombre;
+  // En el teléfono van separados: el nombre de la app acá y la carrera debajo (#subCarrera, en render).
+  $("#h1Carrera").textContent = "Planificador Académico"+(enMovil()?"":" — "+CARRERA.nombre);
   $("#pieFuente").textContent = CARRERA.fuente || CARRERA.normativa;
   $("#btnCarrera").textContent = "🎓 " + cortoDe(CARRERA.nombre);
   $("#btnCarrera").title = `Estás en ${CARRERA.nombre}. Tocá para cambiar de carrera.`;
@@ -5337,7 +5344,7 @@ if (syncPosible()){
 
 /* ================= RENDER GLOBAL ================= */
 function render(){
-  $("#subCarrera").textContent = `UTN Facultad Regional Haedo · ${CARRERA.normativa} · Horarios ${rotuloOferta()}`;
+  $("#subCarrera").textContent = enMovil() ? CARRERA.nombre : `UTN Facultad Regional Haedo · ${CARRERA.normativa} · Horarios ${rotuloOferta()}`;
   renderBanner();
   actualizarBadge();
   if (vista==="hoy") renderHoy();
